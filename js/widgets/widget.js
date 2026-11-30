@@ -172,7 +172,7 @@ export class Widget {
     onCheevoUnlocks({ cheevos }) { }
     onAwardsEarned({ awardsArray }) { }
     onStartSession({ gameData }) { }
-    onStatsUpdate({ userData }) { }
+    onStatsUpdate({ userData, sessionProgressData }) { }
     onStopSession() { }
     onAPIRequest() { }
     onCustomOrderChanged() {

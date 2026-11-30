@@ -1,7 +1,7 @@
 import { raapi } from "../../api/index.js";
 import { CACHE_TYPES } from "../../enums/cacheDataTypes.js";
 import { delay } from "../delay.js";
-export async function cachedCompletionProgress(username) {
+export async function cachedCompletionProgress(username, forceupdate) {
     const { cache, USER_NAME, configData } = config ?? {};
 
     let cachedData = await cache.getData({ dataType: CACHE_TYPES.COMPLETION_PROGRESS });
@@ -13,7 +13,7 @@ export async function cachedCompletionProgress(username) {
     }
     else {
         const date = new Date();
-        if (date - cachedData.Date < 60 * 1000) {
+        if (!forceupdate || (date - cachedData.Date < 60 * 1000)) {
             return cachedData;
         }
         else {

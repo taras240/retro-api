@@ -153,8 +153,8 @@ export const raapi = {
         return aotwData;
 
     },
-    async getUserCompletionProgress({ username, count, offset = 0 } = {}) {
-        if (!count) return cachedCompletionProgress(getUsername(username));
+    async getUserCompletionProgress({ username, count, offset = 0, forceupdate = false } = {}) {
+        if (!forceupdate && !count) return cachedCompletionProgress(getUsername(username));
         return call('getUserCompletionProgress', {
             apiKey: API_KEY,
             username: getUsername(username),

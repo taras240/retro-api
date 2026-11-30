@@ -110,22 +110,31 @@ export class Watcher {
         APIEvents.dispatchEvent(new CustomEvent("stopSession"));
     }
     onCheevoUnlocks(cheevos = []) {
+        const { softcoreUnlocks = 0, hardcoreUnlocks = 0 } = this.userData || {};
+        const unlocksData = cheevos.reduce((acc, cheevo) => {
+            if (cheevo.isEarned) acc.softcoreUnlocks++;
+            if (cheevo.isEarnedHardcore) acc.hardcoreUnlocks++;
+            return acc;
+        }, { softcoreUnlocks, hardcoreUnlocks });
 
-        this.updateUserData({ delay: 32e3 });
+        this.updateCompletionStats({ unlocksData });
 
         APIEvents.dispatchEvent(new CustomEvent("cheevoUnlocks", {
             detail: { cheevos }
         }));
         this.updateEtaTTB();
 
+        // this.updateUserData({ delay: 32e3 });
     }
     onAwardsEarned(cheevos = []) {
         const awardsArray = getAwardAlerts({ gameData: this.GAME_DATA });
-
         // const awardData = {type: "award", award: "mastered", value: gameData};
-        if (awardsArray) APIEvents.dispatchEvent(new CustomEvent("awardsEarned", {
-            detail: { awardsArray }
-        }));
+        if (awardsArray?.length) {
+            setTimeout(() => this.updateCompletionStats(), 10e3);
+            APIEvents.dispatchEvent(new CustomEvent("awardsEarned", {
+                detail: { awardsArray }
+            }));
+        }
     }
     onStatsUpdate() {
         APIEvents.dispatchEvent(new CustomEvent("statsUpdate", {
@@ -158,6 +167,41 @@ export class Watcher {
             return progress;
         }, {});
     }
+    async updateCompletionStats({ unlocksData } = {}) {
+        if (unlocksData) {
+            Object.assign(this.userData, unlocksData);
+        }
+        else {
+            const completionData = await raapi.getUserCompletionProgress({ forceupdate: true });
+            const gamesArray = completionData?.Results ?? [];
+            const unlocksData = gamesArray.reduce((unlocksData, game) => {
+                unlocksData.softcoreUnlocks += game.NumAwarded;
+                unlocksData.hardcoreUnlocks += game.NumAwardedHardcore;
+                return unlocksData;
+            }, { softcoreUnlocks: 0, hardcoreUnlocks: 0 });
+
+            const awardKinds = [
+                "mastered",
+                "completed",
+                "beaten-hardcore",
+                "beaten-softcore",
+            ];
+            const awardsData = awardKinds.reduce((acc, kind) => {
+                acc[kind] = gamesArray.filter(game => game.HighestAwardKind === kind).length;
+                return acc;
+            }, {});
+            awardsData.played = gamesArray.length;
+            awardsData.unfinished = gamesArray.filter(game => !game.HighestAwardKind).length
+            const completionStats = { ...unlocksData, ...awardsData };
+            if (!Object.hasOwn(this.sessionStartData, "hardcoreUnlocks")) {
+                console.log("init sessionStats")
+                Object.assign(this.sessionStartData, completionStats);
+            }
+            Object.assign(this.userData, completionStats);
+        }
+        this.updateSessionProgressData();
+        this.onStatsUpdate();
+    }
     updateSessionData(cheevos = []) {
         cheevos?.forEach(cheevo => {
             if (cheevo?.isEarnedHardcore) {
@@ -186,6 +230,7 @@ export class Watcher {
         if (isInit && !this.sessionStartData) {
             this.sessionStartData = { ...userData };
             this.startSessionProgressTracking();
+            setTimeout(() => this.updateCompletionStats(), 4e3);
         }
         this.userData = { ...this.userData, ...userData }
         this.updateSessionProgressData();

@@ -62,12 +62,6 @@ export class UserStatistic extends Widget {
                         checked: this.uiProps.showPercentileCasual,
                         onChange: (event) => this.uiProps.showPercentileCasual = event.currentTarget.checked,
                     },
-                    // {
-                    //     type: inputTypes.CHECKBOX,
-                    //     label: lang.userLevel,
-                    //     checked: this.uiProps.showUserLevel,
-                    //     onChange: (event) => this.uiProps.showUserLevel = event.currentTarget.checked,
-                    // },
                     {
                         type: inputTypes.CHECKBOX,
                         label: lang.unlocks,
@@ -197,7 +191,6 @@ export class UserStatistic extends Widget {
         showBeatenSoftcore: false,
         showBeaten: false,
         showTotalGames: false,
-        showUserLevel: false,
         showSeparator: true,
     }
     uiSetCallbacks = {
@@ -206,57 +199,27 @@ export class UserStatistic extends Widget {
         },
         completionChart(isShow) {
             this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
         },
         showUnlocksSoftcore(isShow) {
             this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
         },
         showUnlocksHardcore(isShow) {
             this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
         },
         showMastered(isShow) {
             this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
         },
         showCompleted(isShow) {
             this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
         },
         showBeaten(isShow) {
             this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
         },
         showBeatenSoftcore(isShow) {
             this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
         },
         showTotalGames(isShow) {
             this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
-        },
-        showUserLevel(isShow) {
-            this.setElementsValues();
-            if (isShow) {
-                this.updateCompletionStats();
-            }
         },
     }
     initialUserSummary;
@@ -308,7 +271,6 @@ export class UserStatistic extends Widget {
         this.hardcoreUnlocksElement = this.section.querySelector('#stats_cheevos-hardcore');
         this.softpointsElement = this.section.querySelector('#stats_softpoints');
         this.trueRatioElement = this.section.querySelector('#stats_true-ratio');
-        this.userLevelElement = this.section.querySelector('#stats_user-level');
         this.completionElement = this.section.querySelector(".stats__chart-container");
         this.masteredElement = this.section.querySelector('#stats_mastered');
         this.beatenElement = this.section.querySelector('#stats_beaten');
@@ -341,7 +303,6 @@ export class UserStatistic extends Widget {
             [this.beatenElement, this.uiProps.showBeaten],
             [this.beatenSoftElement, this.uiProps.showBeatenSoftcore],
             [this.playedElement, this.uiProps.showTotalGames],
-            [this.userLevelElement, this.uiProps.showUserLevel],
         ].forEach(([element, visible]) => {
             element?.closest("li")?.classList.toggle("hidden", !visible);
         });
@@ -384,128 +345,12 @@ export class UserStatistic extends Widget {
             animationDuration: 0
         });
     }
-    hasCompletionPropery() {
-        const {
-            completionChart,
-            showUnlocksHardcore,
-            showUnlocksSoftcore,
-            showMastered,
-            showCompleted,
-            showBeatenSoftcore,
-            showBeaten,
-            showTotalGames,
-            showUserLevel,
-        } = this.uiProps;
-        return true;// completionChart || showUnlocksHardcore || showUnlocksSoftcore || showMastered || showCompleted || showBeaten || showBeatenSoftcore || showTotalGames || showUserLevel;
-    }
-    async updateCompletionStats() {
-        if (!this.hasCompletionPropery()) return;
-        const completionData = await raapi.getUserCompletionProgress();
-        this.updateChart(completionData);
-        const getCheevosCount = (completionData) => {
-            const gamesArray = completionData?.Results ?? [];
-            const unlocksData = gamesArray.reduce((unlocksData, game) => {
-                const { NumAwardedHardcore, NumAwarded } = game;
-                unlocksData.softcoreUnlocks += NumAwarded;
-                unlocksData.hardcoreUnlocks += NumAwardedHardcore;
-                return unlocksData;
-            }, { softcoreUnlocks: 0, hardcoreUnlocks: 0 });
-            return unlocksData;
-        }
-        const getAwardsCount = (completionData) => {
-            const AWARD_KINDS = [
-                'mastered',
-                'completed',
-                'beaten-hardcore',
-                'beaten-softcore',
-            ];
-            const gamesArray = completionData?.Results ?? [];
-            const awardsData = AWARD_KINDS.reduce((acc, kind) => {
-                const count = gamesArray.filter(g => g.HighestAwardKind === kind).length;
-                acc[kind] = count;
-                return acc;
-            }, {});
-            awardsData.played = gamesArray.length;
-            return awardsData;
-
-        }
-        const getUserLevel = (awardsData) => {
-            const brackets = [
-                { start: 1, end: 99, points: 60 },
-                { start: 100, end: 199, points: 90 },
-                { start: 200, end: 299, points: 450 },
-                { start: 300, end: 399, points: 900 },
-                { start: 400, end: 499, points: 1350 },
-                { start: 500, end: 599, points: 1800 },
-                { start: 600, end: 699, points: 2250 },
-                { start: 700, end: 799, points: 2700 },
-                { start: 800, end: 899, points: 3150 },
-                { start: 900, end: 998, points: 3600 }
-            ];
-            const {
-                mastered,
-                completed,
-                "beaten-hardcore": beaten,
-                "beaten-softcore": beatenCasual } = awardsData;
-
-            const totalPoints = mastered * 300 + completed * 60 + beaten * 60 + beatenCasual * 15;
-            if (!isFinite(totalPoints)) return {};
-            let currentPoints = totalPoints;
-            let level = 1;
-
-            const getPointsRequired = (lvl) => {
-                const bracket = brackets.find(b => lvl >= b.start && lvl <= b.end);
-                return bracket ? bracket.points : 0;
-            };
-
-            while (level < 999) {
-                const required = getPointsRequired(level);
-                if (currentPoints >= required) {
-                    currentPoints -= required;
-                    level++;
-                } else {
-                    break;
-                }
-            }
-
-            const pointsRequiredForNext = level < 999 ? getPointsRequired(level) : 0;
-            const pointsToNextLevel = level < 999 ? (pointsRequiredForNext - currentPoints) : 0;
-            const progressPercentage = level < 999 ? Math.floor((currentPoints / pointsRequiredForNext) * 100) : 100;
-
-            return {
-                userLevel: level,
-                totalPoints,
-                currentLevelPoints: currentPoints,
-                pointsNeededForNextLevel: pointsRequiredForNext,
-                pointsToNextLevel,
-                progressPercentage
-            };
-        }
-        const unlocksData = getCheevosCount(completionData);
-        const awardsData = getAwardsCount(completionData);
-        const userLevelData = getUserLevel(awardsData);
-        const completionStats = { ...unlocksData, ...awardsData, ...userLevelData };
-        Object.assign(watcher.sessionStartData, completionStats);
-        //!if (watcher.sessionStartData) {
-        //!     Object.assign(watcher.sessionStartData, completionStats);
-        //! }
-        Object.assign(watcher.userData, completionStats);
-        watcher.updateSessionProgressData();
-        Object.assign(this.userData, completionStats);
-        this.updateStats({ userData: completionStats });
-    }
-    async onStatsUpdate({ userData }) {
-        this.updateStats({ userData });
+    async onStatsUpdate({ userData, sessionProgressData }) {
+        this.updateStats({ userData, sessionProgressData });
+        this.updateChart(userData);
     }
 
     onCheevoUnlocks({ cheevos = [] }) {
-        const { softcoreUnlocks = 0, hardcoreUnlocks = 0 } = this.userData || {};
-        const unlocksData = cheevos.reduce((acc, cheevo) => {
-            if (cheevo.isEarned) acc.softcoreUnlocks++;
-            if (cheevo.isEarnedHardcore) acc.hardcoreUnlocks++;
-            return acc;
-        }, { softcoreUnlocks, hardcoreUnlocks });
-        this.updateStats({ userData: unlocksData });
     }
     onGameChange({ gameData, isWatching }) {
         if (!this.userData?.played || !isWatching) return;
@@ -518,50 +363,22 @@ export class UserStatistic extends Widget {
         }
     }
     onAwardsEarned({ awardsArray }) {
-        if (!awardsArray?.length || !Object.hasOwn(this.userData, "mastered")) return;
-        const completionData = { ...this.userData };
-
-        awardsArray.forEach(({ award }) => {
-            switch (award) {
-                case GAME_AWARD_TYPES.MASTERED:
-                    completionData.mastered++;
-                    break;
-                case GAME_AWARD_TYPES.COMPLETED:
-                    completionData.completed++;
-                    break;
-                case GAME_AWARD_TYPES.BEATEN:
-                    completionData["beaten-hardcore"]++;
-                    break;
-                case GAME_AWARD_TYPES.BEATEN_SOFTCORE:
-                    completionData["beaten-softcore"]++;
-                    break;
-            }
-        })
-        this.updateStats({ userData: completionData });
     }
-    async updateStats({ userData }) {
+    async updateStats({ userData, sessionProgressData }) {
         if (!userData) {
-            const userSummary = await raapi.getUserProfileV2({});
-            watcher.updateUserData({ userSummary, isInit: !watcher.sessionStartData });
-            userData = {
-                ...this.userData,
-                ...normalizeUserData({ userSummary })
-            };
+            watcher.updateUserData({});
+            return;
         };
-        watcher.userData = { ...watcher.userData, ...userData };
-        watcher.updateSessionProgressData();
-        if (!Object.hasOwn(this.userData ?? {}, "rank")) {
-            if (!Object.hasOwn(userData, "rank")) return;
+        if (!this.userData) {
             this.userData = userData;
-            setTimeout(() => this.updateCompletionStats(), 4e3);
         }
         const setValue = (element, property) => {
-            if (!Object.hasOwn(this.userData, property) || !Object.hasOwn(userData, property)) return;
+            if (!Object.hasOwn(userData, property)) return;
             const animationProps = {
                 separator: this.uiProps.showSeparator ? "," : "",
             };
             let delta = 0;
-            const sessionProgress = watcher.sessionProgressData[property] ?? 0;
+            const sessionProgress = sessionProgressData[property] ?? 0;
             let value = 0;
             let oldValue = 0;
             switch (property) {
@@ -600,6 +417,7 @@ export class UserStatistic extends Widget {
                     delta = userData[property] - oldValue;
                     value = userData[property];
             }
+            if (!delta) delta = 0;
             const isDeltaPositive = delta >= 0;
             const isSessionNegativeProgress = sessionProgress < 0;
 
@@ -616,7 +434,6 @@ export class UserStatistic extends Widget {
         setValue(this.rankRateCasualElement, "percentileCasual");
         setValue(this.rankElement, "rank");
         setValue(this.rankCasualElement, "rankCasual");
-        setValue(this.userLevelElement, "userLevel");
         setValue(this.hardcoreUnlocksElement, "hardcoreUnlocks");
         setValue(this.softcoreUnlocksElement, "softcoreUnlocks");
         setValue(this.pointsElement, "points");
@@ -631,29 +448,26 @@ export class UserStatistic extends Widget {
 
         this.userData = { ...this.userData, ...userData };
     }
-    async updateChart(completionData = {}) {
+    async updateChart(userData) {
         const AWARD_KINDS = [
             { kind: 'mastered', cssVar: '--m', legendClass: 'mastered' },
             { kind: 'completed', cssVar: '--c', legendClass: 'completed' },
             { kind: 'beaten-hardcore', cssVar: '--b', legendClass: 'beaten' },
             { kind: 'beaten-softcore', cssVar: '--b-s', legendClass: 'beaten-soft' },
-            { kind: null, cssVar: '--s', legendClass: 'started' },
+            { kind: "unfinished", cssVar: '--s', legendClass: 'started' },
         ];
-        const allGames = completionData?.Results ?? [];
-        const allGamesCount = allGames.length;
+        const allGamesCount = userData.played;
 
         if (!allGamesCount) return;
 
         const rates = AWARD_KINDS.reduce((acc, { kind, cssVar, legendClass }) => {
-            const awarderGamesCount = allGames.filter(g => g.HighestAwardKind == kind).length;
+            const awarderGamesCount = userData[kind];
             const rate = awarderGamesCount / allGamesCount * 100;
             acc[legendClass] = { rate, cssVar, awarderGamesCount };
             return acc;
         }, {});
-        const unfinishedCount = allGames.filter(g => !g.HighestAwardKind).length;
 
         const chartContainer = this.section.querySelector(".stats__chart-container");
-        const totalRated = Object.values(rates).reduce((sum, { rate }) => sum + rate, 0);
 
         Object.entries(rates).forEach(([legendClass, { cssVar, rate, awarderGamesCount }]) => {
             chartContainer.style.setProperty(cssVar, rate + '%');
@@ -672,7 +486,6 @@ export class UserStatistic extends Widget {
         percentileCasual: { label: lang.top, id: "stats_rank-rate-casual", class: 'stats__rank-value', property: "percentile" },
         rank: { label: lang.rank, id: "stats_rank", class: 'stats__rank-value', property: "rank" },
         rankCasual: { label: lang.rank, id: "stats_rank-casual", class: 'stats__rank-value', property: "rank" },
-        userLevel: { label: lang.userLevel, id: "stats_user-level", property: "" },
         unlocks: { label: lang.cheevos, id: "stats_cheevos-hardcore", property: "unlocks" },
         unlocksSoftcore: { label: lang.cheevos, id: "stats_cheevos-softcore", property: "unlocks" },
         points: { label: lang.points, id: "stats_points", property: "points" },
