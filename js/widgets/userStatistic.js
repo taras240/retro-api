@@ -484,9 +484,13 @@ export class UserStatistic extends Widget {
         const unlocksData = getCheevosCount(completionData);
         const awardsData = getAwardsCount(completionData);
         const userLevelData = getUserLevel(awardsData);
-        console.log(userLevelData);
         const completionStats = { ...unlocksData, ...awardsData, ...userLevelData };
-        Object.assign(this.initialData, completionStats);
+        Object.assign(watcher.sessionStartData, completionStats);
+        //!if (watcher.sessionStartData) {
+        //!     Object.assign(watcher.sessionStartData, completionStats);
+        //! }
+        Object.assign(watcher.userData, completionStats);
+        watcher.updateSessionProgressData();
         Object.assign(this.userData, completionStats);
         this.updateStats({ userData: completionStats });
     }
@@ -538,14 +542,16 @@ export class UserStatistic extends Widget {
     async updateStats({ userData }) {
         if (!userData) {
             const userSummary = await raapi.getUserProfileV2({});
+            watcher.updateUserData({ userSummary, isInit: !watcher.sessionStartData });
             userData = {
                 ...this.userData,
                 ...normalizeUserData({ userSummary })
             };
         };
-        if (!this.initialData) {
+        watcher.userData = { ...watcher.userData, ...userData };
+        watcher.updateSessionProgressData();
+        if (!Object.hasOwn(this.userData ?? {}, "rank")) {
             if (!Object.hasOwn(userData, "rank")) return;
-            this.initialData = userData;
             this.userData = userData;
             setTimeout(() => this.updateCompletionStats(), 4e3);
         }
@@ -555,7 +561,7 @@ export class UserStatistic extends Widget {
                 separator: this.uiProps.showSeparator ? "," : "",
             };
             let delta = 0;
-            let sessionDelta = 0;
+            const sessionProgress = watcher.sessionProgressData[property] ?? 0;
             let value = 0;
             let oldValue = 0;
             switch (property) {
@@ -563,7 +569,6 @@ export class UserStatistic extends Widget {
                     value = userData.percentile;
                     oldValue = this.userData.percentile;
                     delta = +(value - oldValue).toFixed(2);
-                    sessionDelta = -(value - this.initialData.percentile).toFixed(2);
                     animationProps.decimals = 2;
                     animationProps.suffix = "%";
                     break;
@@ -571,7 +576,6 @@ export class UserStatistic extends Widget {
                     value = userData.percentileCasual;
                     oldValue = this.userData.percentileCasual;
                     delta = +(value - oldValue).toFixed(2);
-                    sessionDelta = -(value - this.initialData.percentileCasual).toFixed(2);
                     animationProps.decimals = 2;
                     animationProps.suffix = "%";
                     break;
@@ -579,38 +583,34 @@ export class UserStatistic extends Widget {
                     value = userData.trueRatio.toFixed(2);
                     oldValue = this.userData.trueRatio.toFixed(2);
                     delta = +(value - oldValue).toFixed(2);
-                    sessionDelta = +(value - this.initialData.trueRatio).toFixed(2);
                     animationProps.decimals = 2;
                     break;
                 case "rank":
                     oldValue = this.userData.rank;
                     delta = userData.rank - oldValue;
-                    sessionDelta = this.initialData.rank - userData.rank;
                     value = userData.rank;
                     break;
                 case "rankCasual":
                     oldValue = this.userData.rankCasual;
                     delta = userData.rankCasual - oldValue;
-                    sessionDelta = this.initialData.rankCasual - userData.rankCasual;
                     value = userData.rankCasual;
                     break;
                 default:
                     oldValue = this.userData[property]
                     delta = userData[property] - oldValue;
-                    sessionDelta = userData[property] - this.initialData[property];
                     value = userData[property];
             }
             const isDeltaPositive = delta >= 0;
-            const isSessionNegativeDelta = sessionDelta < 0;
+            const isSessionNegativeProgress = sessionProgress < 0;
 
             element.classList.toggle('negative', !isDeltaPositive);
             element.dataset.delta = `${isDeltaPositive ? "+" : ""}${delta}`;
 
             animateValue(element, value, 1000, animationProps);
             const deltaElement = element.parentElement.querySelector(".session-progress");
-            animateValue(deltaElement, Math.abs(sessionDelta), 1000, animationProps);
-            deltaElement?.classList.toggle("negative", isSessionNegativeDelta);
-            deltaElement?.classList.toggle("hidden", sessionDelta == 0);
+            animateValue(deltaElement, Math.abs(sessionProgress), 1000, animationProps);
+            deltaElement?.classList.toggle("negative", isSessionNegativeProgress);
+            deltaElement?.classList.toggle("hidden", sessionProgress == 0);
         }
         setValue(this.rankRateElement, "percentile");
         setValue(this.rankRateCasualElement, "percentileCasual");

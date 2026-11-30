@@ -72,6 +72,8 @@ export class Watcher {
         // retropoints: 0,
         // softpoints: 0,
     }
+    sessionStartData = null
+    sessionProgressData = {}
     constructor() {
         this.isActive = false;
         this.online = onlineChecker({
@@ -127,10 +129,35 @@ export class Watcher {
     }
     onStatsUpdate() {
         APIEvents.dispatchEvent(new CustomEvent("statsUpdate", {
-            detail: { userData: { ...this.userData } }
+            detail: {
+                userData: { ...this.userData },
+                sessionProgressData: { ...this.sessionProgressData },
+            }
         }));
     }
     onAPIRequest() { }
+    startSessionProgressTracking() {
+        this.sessionProgressData = {};
+        this.updateSessionProgressData();
+    }
+    updateSessionProgressData() {
+        if (!this.sessionStartData) return;
+
+        const reverseProgress = new Set(["rank", "rankCasual", "percentile", "percentileCasual"]);
+        const precisionTwo = new Set(["percentile", "percentileCasual", "trueRatio"]);
+        this.sessionProgressData = Object.entries(this.userData).reduce((progress, [property, value]) => {
+            const initialValue = this.sessionStartData[property];
+            if (typeof value !== "number" || typeof initialValue !== "number") return progress;
+
+            const difference = reverseProgress.has(property)
+                ? initialValue - value
+                : value - initialValue;
+            progress[property] = precisionTwo.has(property)
+                ? Number(difference.toFixed(2))
+                : difference;
+            return progress;
+        }, {});
+    }
     updateSessionData(cheevos = []) {
         cheevos?.forEach(cheevo => {
             if (cheevo?.isEarnedHardcore) {
@@ -156,7 +183,12 @@ export class Watcher {
             return;
         }
         const userData = normalizeUserData({ userSummary, raProfileInfo, isInit });
+        if (isInit && !this.sessionStartData) {
+            this.sessionStartData = { ...userData };
+            this.startSessionProgressTracking();
+        }
         this.userData = { ...this.userData, ...userData }
+        this.updateSessionProgressData();
 
         this.onStatsUpdate();
     }
