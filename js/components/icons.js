@@ -78,7 +78,7 @@ export const icons = {
     level: unicodeIcon("🚩"),
     points: unicodeIcon("💰"),
     retropoints: unicodeIcon("⚡️"),
-    cheevos: unicodeIcon("⭐"),
+    cheevos: unicodeIcon("🏆"),
     trueratio: unicodeIcon("💎"),
     players: unicodeIcon("👥"),
     date: unicodeIcon("📅"),
