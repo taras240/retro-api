@@ -17,6 +17,9 @@ import { showComments } from "../components/comments.js";
 import { contextSetsMenu } from "../functions/settings/subsetSettings.js";
 import { cheevoImageUrl } from "../functions/raLinks.js";
 import { fromHtml } from "../functions/html.js";
+
+const CHEEVO_CLASSNAME = ".cheevo-block";
+
 export class AchievementsBlock extends Widget {
     widgetTitle = lang.cheevosSectionName;
     widgetIcon = {
@@ -212,7 +215,7 @@ export class AchievementsBlock extends Widget {
         ];
     }
     cheevoMenu = (event) => {
-        const cheevoElement = event?.target.closest(".achiv-block");
+        const cheevoElement = event?.target.closest(CHEEVO_CLASSNAME);
         if (!cheevoElement) return [];
         const cheevoID = cheevoElement.dataset.achivId;
         return [
@@ -349,7 +352,7 @@ export class AchievementsBlock extends Widget {
             value ? this.startAutoScroll() : this.stopAutoScroll(true);
         },
         showPrevOverlay(value) {
-            this.container.querySelectorAll(".achiv-block").forEach(el => el.classList.toggle("overlay", value));
+            this.container.querySelectorAll(CHEEVO_CLASSNAME).forEach(el => el.classList.toggle("overlay", value));
         },
         sortName(value) {
             this.applySorting();
@@ -502,7 +505,7 @@ export class AchievementsBlock extends Widget {
             chosenClass: "dragged",
             onUpdate: () => {
                 if (this.uiProps.sortName === cheevosSortNames.CUSTOM_ORDER) {
-                    const items = this.container.querySelectorAll("li.achiv-block");
+                    const items = this.container.querySelectorAll(CHEEVO_CLASSNAME);
                     const gameData = watcher.GAME_DATA;
                     saveOrder({ gameData, items, config });
                     UIEvents.dispatchEvent(new CustomEvent(UI_EVENTS_LIST.customOrderChanged, {}));
@@ -574,7 +577,7 @@ export class AchievementsBlock extends Widget {
         for (let cheevo of cheevos) {
             if (!cheevo) continue;
             const cheevoID = cheevo.ID;
-            const cheevoElement = this.container.querySelector(`.achiv-block[data-achiv-id="${cheevoID}"]`);
+            const cheevoElement = this.container.querySelector(`${CHEEVO_CLASSNAME}[data-achiv-id="${cheevoID}"]`);
             if (!cheevoElement) continue; // guard against missing nodes
             const cheevoIsHidden = (cheevoElement) => cheevoElement?.offsetParent === null;
             if (cheevoIsHidden(cheevoElement)) {
@@ -613,7 +616,7 @@ export class AchievementsBlock extends Widget {
     onCustomOrderChanged() {
         const cheevos = watcher.CHEEVOS;
         const gameID = watcher.GAME_DATA.ID;
-        this.container.querySelectorAll("li.achiv-block").forEach((cheevo, index) => {
+        this.container.querySelectorAll(CHEEVO_CLASSNAME).forEach((cheevo, index) => {
             const cheevoID = cheevo.dataset.achivId;
             cheevo.dataset.customOrder = cheevos[cheevoID].customOrder;
         })
@@ -638,11 +641,6 @@ export class AchievementsBlock extends Widget {
 
         // Відсортувати досягнення та відобразити їх
         fillCheevosContainer(gameData);
-        // if (this.uiProps.showLoadAnimation) {
-        // this.container.querySelectorAll(".achiv-block").forEach(cheevo =>
-        //     cheevo.classList.add("opacity-0")
-        // )
-        // }
         this.groupCheevos();
         // Підгонка розміру досягнень
         this.fitCheevoSize();
@@ -686,7 +684,7 @@ export class AchievementsBlock extends Widget {
         }
 
         const cheevoElement = fromHtml(`
-            <li.achiv-block>
+            <li${CHEEVO_CLASSNAME}>
                 <.preview-container>
                     <img.achiv-preview src="${cheevoImageUrl(cheevo)}"/>
                     <.prev-lock-overlay/>
@@ -718,7 +716,7 @@ export class AchievementsBlock extends Widget {
         const windowWidth = container.clientWidth;
         container.style.flex = "";
 
-        const cheevoElements = container.querySelectorAll(".achiv-block:not(.removed, .hidden-group, .hidden-set)");
+        const cheevoElements = container.querySelectorAll(`${CHEEVO_CLASSNAME}:not(.removed, .hidden-group, .hidden-set)`);
         const cheevosCount = cheevoElements.length;
         // Перевірка, чи є елементи в блоці досягнень
         if (cheevosCount === 0) return;
@@ -821,7 +819,7 @@ export class AchievementsBlock extends Widget {
         return isVisible;
     }
     highlightCurrentLevel(currentLevel) {
-        [...this.container.querySelectorAll(".achiv-block")].forEach(cheevo => {
+        [...this.container.querySelectorAll(CHEEVO_CLASSNAME)].forEach(cheevo => {
             cheevo.classList.remove("highlight");
 
             cheevo.dataset.level == currentLevel && cheevo.classList.add("highlight");
@@ -837,7 +835,7 @@ export class AchievementsBlock extends Widget {
     async applySorting(props = { animation: 500 }) {
         await applySort({
             container: this.container,
-            itemClassName: ".achiv-block",
+            itemClassName: CHEEVO_CLASSNAME,
             sortMethod: sortBy[this.uiProps.sortName],
             reverse: this.uiProps.reverseSort,
             strictMode: this.uiProps.strictSort,
@@ -848,7 +846,7 @@ export class AchievementsBlock extends Widget {
     applyFiltering() {
         applyFilter({
             container: this.container,
-            itemClassName: ".achiv-block",
+            itemClassName: CHEEVO_CLASSNAME,
             filters: this.filters,
             isHide: this.uiProps.hideFiltered,
         });
@@ -863,7 +861,7 @@ export class AchievementsBlock extends Widget {
         this.applyFiltering();
     }
     setMGameSelection() {
-        const cheevos = this.container.querySelectorAll(".achiv-block");
+        const cheevos = this.container.querySelectorAll(CHEEVO_CLASSNAME);
 
         if (this.uiProps.mGameSelection && !watcher.GAME_DATA.groups?.includes(this.uiProps.mGameSelection)) {
             this.uiProps.mGameSelection = "";
@@ -877,7 +875,7 @@ export class AchievementsBlock extends Widget {
     }
     setSubsetSelection() {
         if (!watcher.GAME_DATA.visibleSubsets?.length) return;
-        const cheevos = this.container.querySelectorAll(".achiv-block");
+        const cheevos = this.container.querySelectorAll(CHEEVO_CLASSNAME);
         const hiddenIDArray = this.uiProps.hiddenSets;
         const isHidden = (cheevo) => hiddenIDArray.includes(parseInt(cheevo.dataset.setID));
         cheevos.forEach((cheevo) => cheevo.classList.toggle("hidden-set", isHidden(cheevo)))
@@ -886,7 +884,7 @@ export class AchievementsBlock extends Widget {
     async doLoadAnimation(isUnload = false) {
         if (!this.uiProps.showLoadAnimation) return;
         const { container } = this;
-        const cheevos = container.querySelectorAll(".achiv-block");
+        const cheevos = container.querySelectorAll(CHEEVO_CLASSNAME);
 
         const getRandomOffscreenTransform = (cheevo) => {
             const cW = container.offsetWidth;
@@ -956,7 +954,7 @@ export class AchievementsBlock extends Widget {
     }
     generateNewWidget({ }) {
         const newWidget = fromHtml(`
-            <section#${this.SECTION_ID}.section.achivs>
+            <section#${this.SECTION_ID}.section.cheevos_section>
                 <.header-container.achievements-header_container>
                     <h2.widget-header-text.achivs-header-text>
                         ${lang.cheevosSectionName}
@@ -998,7 +996,7 @@ export class AchievementsBlock extends Widget {
             this.fitCheevoSize();
         }
         const gameData = watcher.GAME_DATA;
-        const cheevos = this.container.querySelectorAll(".achiv-block");
+        const cheevos = this.container.querySelectorAll(CHEEVO_CLASSNAME);
         this.container.replaceChildren();
         if (!this.uiProps.isGrouping) {
             removeGroups(cheevos);

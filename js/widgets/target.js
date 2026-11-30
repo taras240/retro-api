@@ -870,7 +870,7 @@ export class Target extends Widget {
         }
         dragElements(this.container, (id) => {
             this.pushCheevo(id);
-            this.section.querySelector(".achiv-block")?.remove();
+            this.section.querySelector(".cheevo-block")?.remove();
         }, "clone")
         dragElements(this.pinnedContainer, (id) => {
             const dragToPinned = (cheevoID) => {
@@ -885,7 +885,7 @@ export class Target extends Widget {
                 this.fillPinnedItems(pinnedIDs);
                 this.markPinned();
             }
-            this.section.querySelector(".achiv-block")?.remove();
+            this.section.querySelector(".cheevo-block")?.remove();
             dragToPinned(id);
         }, false)
         this.searchInput?.addEventListener("input", (event) => this.searchInputEvent(event));

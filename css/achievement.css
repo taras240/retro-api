@@ -1,4 +1,4 @@
-.achivs {
+.cheevos_section {
   --crop-offset: 0px;
   width: 30vw;
   height: 30vh;
@@ -10,7 +10,7 @@
   cursor: grab;
 }
 
-.achivs.hide-bg:not(:hover) {
+.cheevos_section.hide-bg:not(:hover) {
   background: transparent;
 }
 
@@ -49,16 +49,16 @@
 /** ------------[ ACHIEVEMENT ]------------*/
 /*--------------- OVERLAT-SETS---------------- */
 
-.achivs {
+.cheevos_section {
   --overlay-earned-rare: var(--overlay-earned);
 }
 
-.achivs [data-type="missable"]:not(.earned) .preview-container::before {
+.cheevos_section [data-type="missable"]:not(.earned) .preview-container::before {
   filter: invert(1)
 }
 
 /* ---------------------------------- */
-.achiv-block {
+.cheevo-block {
   --height: 104px;
   position: relative;
   aspect-ratio: 1;
@@ -68,11 +68,11 @@
   margin: 0;
 }
 
-.achivs[data-overlay="border"] .achiv-block {
+.achivs[data-overlay="border"] .cheevo-block {
   margin: 1px;
 }
 
-/* .achiv-block.highlight::after {
+/* .cheevo-block.highlight::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -86,7 +86,7 @@
   z-index: 10;
 } */
 
-.achiv-block.mario-dumb {
+.cheevo-block.mario-dumb {
   animation: mario-dumb 0.25s forwards cubic-bezier(0, .52, .96, 1.7);
 }
 
@@ -104,48 +104,48 @@
   }
 }
 
-.achiv-block.hidden-group,
-.achiv-block.hidden-set {
+.cheevo-block.hidden-group,
+.cheevo-block.hidden-set {
   display: none;
 }
 
-.achivs.borderless .preview-container {
+.cheevos_section.borderless .preview-container {
   border: none !important;
 }
 
-.achiv-block.hidden .preview-container {
+.cheevo-block.hidden .preview-container {
   opacity: 0.2;
 }
 
-.achiv-block.hidden:hover .preview-container {
+.cheevo-block.hidden:hover .preview-container {
   opacity: 0.5;
 }
 
-.achiv-block.removed {
+.cheevo-block.removed {
   display: none;
 }
 
-.section.highlight-level .achiv-block.highlight:not(.earned.hardcore) .preview-container {
+.section.highlight-level .cheevo-block.highlight:not(.earned.hardcore) .preview-container {
   border: 2px solid var(--green-color);
 }
 
-.achiv-block.earned.hardcore .preview-container {
+.cheevo-block.earned.hardcore .preview-container {
   border: 2px solid var(--gold-color);
 }
 
-.achiv-block.earned.hardcore.rare .preview-container {
+.cheevo-block.earned.hardcore.rare .preview-container {
   border: 2px solid var(--rare-color);
 }
 
-.achiv-block.earned .preview-container {
+.cheevo-block.earned .preview-container {
   border: 2px solid var(--silver-color);
 }
 
-.achiv-block.earned .achiv-preview {
+.cheevo-block.earned .achiv-preview {
   filter: grayscale(0);
 }
 
-.achiv-block.hardcore .achiv-preview {
+.cheevo-block.hardcore .achiv-preview {
   filter: grayscale(0);
 }
 
@@ -159,7 +159,7 @@
   border-radius: 2px;
 }
 
-.achiv-block.overlay .prev-lock-overlay {
+.cheevo-block.overlay .prev-lock-overlay {
   --font-size: calc(var(--achiv-height)/7);
   display: block;
   position: absolute;
@@ -177,11 +177,11 @@
   gap: 0.2em;
 }
 
-.achiv-block.earned .prev-lock-overlay {
+.cheevo-block.earned .prev-lock-overlay {
   opacity: 0;
 }
 
-.achiv-block .prev-lock-overlay::before {
+.cheevo-block .prev-lock-overlay::before {
   content: "";
   height: 60%;
   aspect-ratio: 1;
@@ -234,8 +234,8 @@
   filter: none;
 }
 
-/* .achiv-block.overlay:not(:active) .preview-container::after, */
-.achiv-block.overlay:not(:active) .preview-container::before {
+/* .cheevo-block.overlay:not(:active) .preview-container::after, */
+.cheevo-block.overlay:not(:active) .preview-container::before {
   position: absolute;
   /* content: ""; */
   aspect-ratio: 1;
@@ -248,7 +248,7 @@
 }
 
 
-.achiv-block .preview-container::before {
+.cheevo-block .preview-container::before {
   height: calc(100%);
   background-image: var(--overlay-closed);
   z-index: 1;
@@ -257,19 +257,19 @@
   transition-delay: 0.12s;
 }
 
-.achiv-block.earned .preview-container::before {
+.cheevo-block.earned .preview-container::before {
   background-image: var(--overlay-earned-soft);
 }
 
-.achiv-block.earned.hardcore .preview-container::before {
+.cheevo-block.earned.hardcore .preview-container::before {
   background-image: var(--overlay-earned);
 }
 
-.achivs[data-overlay="border"] .achiv-block.earned.hardcore.rare .preview-container::before {
+.achivs[data-overlay="border"] .cheevo-block.earned.hardcore.rare .preview-container::before {
   background-image: var(--overlay-earned-rare);
 }
 
-.achiv-block:not(.hidden):hover .preview-container {
+.cheevo-block:not(.hidden):hover .preview-container {
   scale: 1.05;
 }
 
@@ -493,7 +493,7 @@
 
 
 /** MOVING TO START ANIM  */
-.achiv-block.move {
+.cheevo-block.move {
   position: absolute !important;
   transition: var(--duration) linear !important;
   z-index: 5;
@@ -526,15 +526,15 @@
 
 /** LOADING ANIMATION */
 
-.achivs .achiv-block.start-load-anim {
+.cheevos_section .cheevo-block.start-load-anim {
   /* transform: translateY(var(--top-position)); */
 }
 
-.achivs .achiv-block.opacity-0 {
+.cheevos_section .cheevo-block.opacity-0 {
   opacity: 0;
 }
 
-.achivs .achiv-block.show-load-anim {
+.cheevos_section .cheevo-block.show-load-anim {
   --translate-x: 0;
   --translate-y: 0;
   transform: translate(var(--translate-x), var(--translate-y));
@@ -542,7 +542,7 @@
   animation-delay: var(--load-delay);
 }
 
-.achivs .achiv-block.show-unload-anim {
+.cheevos_section .cheevo-block.show-unload-anim {
   --translate-x: 0;
   --translate-y: 0;
   transform: translate(0, 0);
