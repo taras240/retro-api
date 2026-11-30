@@ -18,11 +18,19 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 0.5em;
-  padding: 0.25em 0.5em;
+  padding: 0 0.5em;
+  overflow-x: hidden;
 }
 
-.target_section.show-filter-panel .target__filter-panel {
+.target__filter-panel {
   display: flex;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 250ms ease;
+}
+
+.target_section.show-filter-panel:hover .target__filter-panel {
+  max-height: 500px;
 }
 
 .target__filter-fixed {

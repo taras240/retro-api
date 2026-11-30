@@ -17,15 +17,27 @@ const getLevelLabel = ({ level, zone }) => {
 
 const buildGenresBadges = (genres = []) => genres.map(genre => badgeElements.buttonGenreBadge(genre)).join("");
 
-const buildIconsRow = achievement => [
-    icons.cheevoType(achievement.Type),
-    signedIcons.points(achievement.Points),
-    signedIcons.retropoints(achievement.TrueRatio),
-    achievement.timeToUnlock ? signedIcons.time(formatDuration(achievement.timeToUnlock, true)) : "",
-    signedIcons.rarity(achievement.rateEarnedHardcore),
-    signedIcons.retroRatio(achievement.retroRatio),
-    badgeElements.difficultBadge(achievement.difficulty),
-].join("");
+const buildIconsRow = (achievement, style) => {
+    switch (style) {
+        case "minimal":
+            return [
+                achievement.Type && icons.cheevoType(achievement.Type),
+                achievement.Points + " Pts.",
+                "×" + achievement.retroRatio,
+                achievement.rateEarnedHardcore
+            ].filter(Boolean).join(" • ");
+        default:
+            return [
+                icons.cheevoType(achievement.Type),
+                signedIcons.points(achievement.Points),
+                signedIcons.retropoints(achievement.TrueRatio),
+                achievement.timeToUnlock ? signedIcons.time(formatDuration(achievement.timeToUnlock, true)) : "",
+                signedIcons.rarity(achievement.rateEarnedHardcore),
+                signedIcons.retroRatio(achievement.retroRatio),
+                badgeElements.difficultBadge(achievement.difficulty),
+            ].join("");
+    }
+}
 
 const applyClasses = (element, achievement, uiProps) => {
     element.classList.add("border", "overlay", "show-difficult");
