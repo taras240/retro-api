@@ -53,7 +53,7 @@ function formatViews(n) {
 const unicodeIcon = (symbol) => `<i>${symbol}</i>`
 const svgIcon = (iconID) => `
     <svg class="icon">
-        <use href="../assets/icons.svg#${iconID}"></use>
+        <use href="./assets/icons.svg#${iconID}"></use>
     </svg>
 `;
 const svgIcons = {
