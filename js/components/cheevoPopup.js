@@ -44,7 +44,7 @@ export function cheevoPopupElement(cheevo, isFixed = false) {
             <h3 class="cheevo-popup__title">${cheevo.Title}</h3>
             <div class="cheevo-popup__description"> ${cheevo.Description} </div>
             ${badges(level, [focusTime, ...cheevo.genres])}
-            <div class="points">
+            <div class="icons">
                 ${signedIcons.points(cheevo.Points)}
                 ${signedIcons.retropoints(cheevo.TrueRatio)}
                 ${signedIcons.rarity(cheevo.rateEarnedHardcore)}

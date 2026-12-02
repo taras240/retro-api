@@ -918,7 +918,7 @@ input:checked+.checkbox-input:not(.checkbox-icon-input)::before {
 
 
 
-.cheevo-popup .points {
+.cheevo-popup .icons {
     position: relative;
     display: flex;
     align-items: center;
@@ -940,10 +940,11 @@ input:checked+.checkbox-input:not(.checkbox-icon-input)::before {
     overflow-x: scroll;
 }
 
-.points p {
+.points p,
+.icons p {
     display: flex;
     align-items: center;
-    gap: 0.2em;
+    gap: 0.3em;
 }
 
 .cheevo-popup__icons {

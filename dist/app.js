@@ -130,7 +130,7 @@ ${e}`):""]);return{titleTr:ei(a),descriptionTr:Ar(l)}},"Translating achievements
             <h3 class="cheevo-popup__title">${s.Title}</h3>
             <div class="cheevo-popup__description"> ${s.Description} </div>
             ${o(n,[l,...s.genres])}
-            <div class="points">
+            <div class="icons">
                 ${R.points(s.Points)}
                 ${R.retropoints(s.TrueRatio)}
                 ${R.rarity(s.rateEarnedHardcore)}
