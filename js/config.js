@@ -8,6 +8,7 @@ import { dbCacheWorker } from "./functions/api/cacheWorker.js";
 import { loadHandle, openDB, saveHandle } from "./functions/DB.js";
 import { delay } from "./functions/delay.js";
 import { exportSettingsToJson } from "./functions/exportData.js";
+import { ICON_STYLES } from "./enums/iconStyles.js";
 
 let CONFIG_FILE_NAME = "retroApiConfig";
 const CACHE_FILE_NAME = "raApiCache";
@@ -101,6 +102,7 @@ export class Config {
     hardOnlyDiscordAlert: false,
     fontSize: 14,
     fontFamilyName: "default",
+    iconStyle: ICON_STYLES.emoji,
     discordNewGame: true,
     discordNewCheevo: true,
     discordNewAward: true,
@@ -170,6 +172,9 @@ export class Config {
       else {
         document.documentElement.style.setProperty("--font-family", `system-ui, sans-serif`);
       }
+    },
+    iconStyle() {
+      setTimeout(() => location.reload(), 1000);
     },
     watcherMode: (value) => {
       this.configData.pauseIfOffline = [WATCHER_MODES.autoPause, WATCHER_MODES.auto].includes(value)

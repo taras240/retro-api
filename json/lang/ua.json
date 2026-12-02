@@ -1,5 +1,8 @@
 {
     "style": "Стиль",
+    "iconStyle": "Стиль іконок",
+    "svgIcons": "SVG-іконки",
+    "emojiIcons": "Емодзі",
     "sort": "Сортування",
     "filter": "Фільтрація",
     "elements": "Елементи",

@@ -14,6 +14,7 @@ import { contextSetsMenu, contextSwitchSetsMenu } from "../functions/settings/su
 import { gameLinksMenu } from "../functions/settings/gameLinks.js";
 import { exportToCSV } from "../functions/exportData.js";
 import { initSubsets } from "../functions/api/subsets.js";
+import { ICON_STYLES } from "../enums/iconStyles.js";
 export class Settings extends Widget {
     widgetIcon = {
         iconClass: "settings-icon",
@@ -37,6 +38,21 @@ export class Settings extends Widget {
                                     checked: config.uiLayoutName === presetName,
                                     onChange: () => config.uiLayoutName = presetName,
                                 }))]
+                        }),
+                    },
+                    {
+                        type: inputTypes.SELECTOR,
+                        label: lang.iconStyle,
+                        id: "settings_icon-style",
+                        onClick: (event) => ui.showContextmenu({
+                            event, menuItems: Object.entries(ICON_STYLES).map(([styleName, style]) => ({
+                                type: inputTypes.RADIO,
+                                name: "settings_icon-style",
+                                id: `settings_icon-style-${styleName}`,
+                                label: lang[styleName],
+                                checked: configData.iconStyle === style,
+                                onChange: () => configData.iconStyle = style,
+                            }))
                         }),
                     },
                     {

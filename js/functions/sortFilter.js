@@ -204,7 +204,6 @@ export const sortGamesBy = {
         }
         return (dateA - dateB) * reverse; // Повертає різницю дат
     },
-    rating: (a, b) => b.Rating - a.Rating,
     playedDate: (a, b, reverse = 1, strictMode = true) => sortGamesBy.date({ Date: a.datePlayed }, { Date: b.datePlayed }, -1 * reverse, strictMode),
     released: (a, b, reverse = 1) => {
         return (a.relisedAt - b.relisedAt) * reverse;
