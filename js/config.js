@@ -102,7 +102,7 @@ export class Config {
     hardOnlyDiscordAlert: false,
     fontSize: 14,
     fontFamilyName: "default",
-    iconStyle: ICON_STYLES.emoji,
+    iconStyle: ICON_STYLES.emojiIcons,
     discordNewGame: true,
     discordNewCheevo: true,
     discordNewAward: true,
