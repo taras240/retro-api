@@ -247,6 +247,18 @@ svg.icon {
     color: var(--rare-color);
 }
 
+.signed-icon.true-ratio.rare {
+    color: var(--rare-color);
+}
+
+.signed-icon.points.rare {
+    color: var(--rare-color);
+}
+
+.signed-icon.points.uncommon {
+    color: var(--green-color);
+}
+
 .icon-button,
 .icon-button:hover {
     display: grid;

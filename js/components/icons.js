@@ -8,7 +8,20 @@ const signedIconTemplate = ({ icon, label = "", hint = "", classList = [] }) => 
 }
 export const signedIcons = {
     cheevos: (count) => signedIconTemplate({ icon: getIconSet().cheevos, label: count, hint: lang.cheevosCount }),
-    points: (points) => signedIconTemplate({ icon: getIconSet().points, label: points, hint: lang.points }),
+    points: (points) => {
+        const rarity = points >= 50 ? "rare" : points >= 25 ? "uncommon" : "ordinary";
+        return signedIconTemplate({
+            icon: getIconSet().points,
+            label: points,
+            hint: lang.points,
+            classList: ["points", rarity]
+        })
+    },
+    gamePoints: (points) => signedIconTemplate({
+        icon: getIconSet().points,
+        label: points,
+        hint: lang.points,
+    }),
     retropoints: (retropoints) => signedIconTemplate({ icon: getIconSet().retropoints, label: retropoints, hint: lang.retropoints }),
     rarity: (rateEarned) => {
         const unlockRate = parseFloat(rateEarned) || 0;
@@ -20,7 +33,15 @@ export const signedIcons = {
             classList: [rarity]
         })
     },
-    retroRatio: (retroRatio) => signedIconTemplate({ icon: getIconSet().retroRatio, label: retroRatio, hint: lang.trueRatio }),
+    retroRatio: (retroRatio) => {
+        const rarity = retroRatio >= 6 ? "rare" : "ordinary";
+        return signedIconTemplate({
+            icon: getIconSet().retroRatio,
+            classList: [rarity, "true-ratio"],
+            label: retroRatio,
+            hint: lang.trueRatio
+        })
+    },
     level: (level) => signedIconTemplate({ icon: icons.level, label: level, hint: lang.level }),
 
     date: (date) => signedIconTemplate({ icon: getIconSet().date, label: date, hint: lang.date }),
@@ -52,7 +73,7 @@ function formatViews(n) {
 }
 const unicodeIcon = (symbol) => `<i>${symbol}</i>`
 const svgIcon = (iconID) => `
-    <svg class="icon">
+    <svg class="icon svg-${iconID}">
         <use href="./assets/icons.svg#${iconID}"></use>
     </svg>
 `;

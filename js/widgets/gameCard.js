@@ -320,7 +320,7 @@ export class GameCard extends Widget {
             this.iconsContainer.replaceChildren(
                 ...fromHtml([
                     badgeElements.black(signedIcons.cheevos(cheevosCount)),
-                    badgeElements.black(signedIcons.points(pointsCount)),
+                    badgeElements.black(signedIcons.gamePoints(pointsCount)),
                     badgeElements.black(signedIcons.retropoints(retropointsCount)),
                     badgeElements.black(signedIcons.retroRatio(retroRatio)),
                 ])

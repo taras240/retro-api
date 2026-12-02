@@ -35,7 +35,7 @@ export function GameListElement(gameData) {
             ${signedIcons.date(gameData.Date || "n/a")}
             ${signedIcons.players(gameData.playersTotal)}
             ${signedIcons.cheevos((gameData.NumAwardedHardcore ? gameData.NumAwardedHardcore + '\/' : "") + gameData.NumAchievements)}
-            ${signedIcons.points(gameData.Points)}
+            ${signedIcons.gamePoints(gameData.Points)}
             ${signedIcons.retroRatio(gameData.trueRatio || "n/a")}
             ${signedIcons.rarity(([gameData.beatenRate, gameData.masteryRate].filter(v => v).join("/")) + "%")}
             ${signedIcons.time(gameData.timeToBeatString)}
