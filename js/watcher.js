@@ -74,6 +74,7 @@ export class Watcher {
     }
     sessionStartData = null
     sessionProgressData = {}
+    gameSessionProgress = {}
     constructor() {
         this.isActive = false;
         this.online = onlineChecker({
@@ -93,6 +94,7 @@ export class Watcher {
         }
     }
     onGameChange(gameData, isNewGame) {
+        this.startGameSessionProgressTracking();
         const { isWatching } = this;
         APIEvents.dispatchEvent(new CustomEvent("gameChange", {
             detail: { gameData, isNewGame, isWatching }
@@ -122,6 +124,8 @@ export class Watcher {
         APIEvents.dispatchEvent(new CustomEvent("cheevoUnlocks", {
             detail: { cheevos }
         }));
+
+        this.updateGameSessionProgress(cheevos);
         this.updateEtaTTB();
 
         // this.updateUserData({ delay: 32e3 });
@@ -166,6 +170,40 @@ export class Watcher {
                 : difference;
             return progress;
         }, {});
+    }
+    startGameSessionProgressTracking() {
+        const gameID = this.GAME_DATA?.ID;
+        if (!gameID) return;
+
+        const progress = this.gameSessionProgress[gameID] ??= {};
+        progress.unlocks ??= 0;
+        progress.unlocksCasual ??= 0;
+        progress.points ??= 0;
+        progress.pointsCasual ??= 0;
+        progress.retroPoints ??= 0;
+        progress.unlocksIDs ??= [];
+    }
+    updateGameSessionProgress(cheevos = []) {
+        const progress = this.gameSessionProgress[this.GAME_DATA?.ID];
+        if (!progress) return;
+
+        cheevos.forEach(cheevo => {
+            if (cheevo?.ID != null && !progress.unlocksIDs.includes(cheevo.ID)) {
+                progress.unlocksIDs.push(cheevo.ID);
+            }
+
+            if (cheevo?.isEarnedHardcore) {
+                progress.unlocks++;
+                progress.points += cheevo.Points;
+                progress.retroPoints += cheevo.TrueRatio;
+            }
+
+            if (cheevo?.isEarned) {
+                progress.unlocksCasual++;
+                progress.pointsCasual += cheevo.Points;
+            }
+        });
+        console.log(progress);
     }
     async updateCompletionStats({ unlocksData } = {}) {
         if (unlocksData) {
