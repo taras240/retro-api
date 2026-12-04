@@ -243,16 +243,21 @@ input[type="checkbox"]:checked+.side-panel_input::after {
     }
 }
 
-/*! 2024 recap button  */
+/*! 2026 recap button  */
 .side-panel_text-icon {
     font-size: var(--button-height);
     color: var(--font-color);
     font-weight: bold;
+    text-decoration: none;
     background: linear-gradient(90deg, #ff6f61, #6b4cff);
+    background-clip: border-box;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     opacity: 1 !important;
     width: 100%;
+    height: fit-content;
+    aspect-ratio: unset;
+
 }
 
 .side-panel_text-icon:hover {

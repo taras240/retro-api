@@ -77,8 +77,15 @@ export class SidePanel {
                     </button>
             `);
         logginButton.addEventListener("click", () => ui.showLogin())
+        const now = Date.now();
+        const recapIcon = now >= Date.UTC(2026, 11, 6) && now <= Date.UTC(2027, 0, 10) ?
+            `<.setting-radio-group>
+                <a class="side-panel_input side-panel_link side-panel_text-icon" data-title="2026 Review" href="./recap/">26</a>
+            </>`: ""
         const widgetsContainer = fromHtml(`
-                <.buttons-block__shortcuts/>
+                <.buttons-block__shortcuts>
+                    ${recapIcon}
+                </>
             `);
         const tools = fromHtml(`
                 <.buttons-block_tools>
