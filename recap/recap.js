@@ -157,7 +157,7 @@ async function getData(config, forceUpdate, username) {
     const [achievements, awardsResponse, games] = await Promise.all([
         getAchievements(config, username),
         raapi.getUserAwards({ username }),
-        gamesFromJson("../json/games/all_min.json"),
+        gamesFromJson("json/games/all_min.json"),
     ]);
 
     let completion = [];
@@ -395,7 +395,7 @@ function render(data) {
                         <time class="recap__cheevo-date" datetime="${item.Date}">Unlocked ${formattedDate}</time>
                         <span class="recap__cheevo-ratio" title="True Ratio">
                             <svg class="recap__cheevo-ratio-icon" aria-hidden="true">
-                                <use href="../assets/icons.svg#diamond"></use>
+                                <use href="assets/icons.svg#diamond"></use>
                             </svg>
                             ${ratio}
                         </span>
@@ -457,7 +457,7 @@ async function initialize() {
     elements.usernameInput.value = username;
     elements.avatar.src = username
         ? `https://media.retroachievements.org/UserPic/${encodeURIComponent(username)}.png`
-        : "../assets/img/retro-icon.svg";
+        : "assets/img/retro-icon.svg";
     elements.avatar.alt = `${username || "Retrocheevos"} avatar`;
 
     elements.userForm.addEventListener("submit", event => {

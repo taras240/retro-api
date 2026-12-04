@@ -6,13 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08111f">
     <title>2026 Recap - Retrocheevos</title>
-    <link rel="stylesheet" href="./recap.css">
+    <script>
+        const recapPath = window.location.pathname
+            .replace(/index\.html$/, "")
+            .replace(/\/?$/, "/");
+        const siteRoot = recapPath.replace(/recap\/$/, "") || "/";
+
+        const baseElement = document.createElement("base");
+        baseElement.href = siteRoot;
+        document.head.append(baseElement);
+    </script>
+    <link rel="stylesheet" href="recap/recap.css">
 </head>
 
 <body>
     <main class="recap" id="recap">
         <header class="recap__topbar">
-            <a class="recap__back" href="/" aria-label="Back to Retrocheevos">
+            <a class="recap__back" href="./" aria-label="Back to Retrocheevos">
                 <span aria-hidden="true">&larr;</span>
                 Retrocheevos
             </a>
@@ -62,7 +72,7 @@
             </article>
         </section>
     </main>
-    <script type="module" src="recap.js"></script>
+    <script type="module" src="recap/recap.js"></script>
 </body>
 
 </html>
