@@ -177,7 +177,6 @@ async function getData(config, forceUpdate, username) {
         return date.getFullYear() === YEAR;
     });
 
-    console.log({ achievements, awardsResponse, completion });
     const awards = awardsResponse?.VisibleUserAwards?.filter(item =>
         new Date(item.AwardedAt).getFullYear() === YEAR
     ) ?? [];
@@ -220,7 +219,6 @@ async function getData(config, forceUpdate, username) {
     }, {});
     const topPlatformID = Object.entries(platformCounts).sort((a, b) => b[1] - a[1])[0]?.[0];
 
-    console.log(platformCounts)
     const genreCounts = completion.reduce((result, game) => {
         const gameData = games.find(item => item.ID == game.ID);
         for (const genreID of gameData?.genres ?? []) {

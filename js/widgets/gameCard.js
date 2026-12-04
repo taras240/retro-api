@@ -322,7 +322,7 @@ export class GameCard extends Widget {
                     badgeElements.black(signedIcons.cheevos(cheevosCount)),
                     badgeElements.black(signedIcons.gamePoints(pointsCount)),
                     badgeElements.black(signedIcons.retropoints(retropointsCount)),
-                    badgeElements.black(signedIcons.retroRatio(retroRatio)),
+                    badgeElements.black(signedIcons.gameRatio(retroRatio)),
                 ])
             )
         }

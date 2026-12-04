@@ -33,6 +33,11 @@ export const signedIcons = {
             classList: [rarity]
         })
     },
+    gameRatio: (retroRatio) => signedIconTemplate({
+        icon: getIconSet().retroRatio,
+        label: retroRatio,
+        hint: lang.trueRatio,
+    }),
     retroRatio: (retroRatio) => {
         const rarity = retroRatio >= 6 ? "rare" : "ordinary";
         return signedIconTemplate({

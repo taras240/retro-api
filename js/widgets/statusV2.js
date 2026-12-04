@@ -907,7 +907,7 @@ export class Status extends Widget {
                 ...fromHtml([
                     signedIcons.cheevos(NumAchievements),
                     signedIcons.gamePoints(totalPoints),
-                    signedIcons.retroRatio(retroRatio),
+                    signedIcons.gameRatio(retroRatio),
                 ])
             )
         }
