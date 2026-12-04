@@ -232,7 +232,6 @@ export class Watcher {
             awardsData.unfinished = gamesArray.filter(game => !game.HighestAwardKind).length
             const completionStats = { ...unlocksData, ...awardsData };
             if (!Object.hasOwn(this.sessionStartData, "hardcoreUnlocks")) {
-                console.log("init sessionStats")
                 Object.assign(this.sessionStartData, completionStats);
             }
             Object.assign(this.userData, completionStats);

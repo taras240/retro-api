@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08111f">
+    <title>2026 Recap - Retrocheevos</title>
+    <link rel="stylesheet" href="./recap.css">
+</head>
+
+<body>
+    <main class="recap" id="recap">
+        <header class="recap__topbar">
+            <a class="recap__back" href="/" aria-label="Back to Retrocheevos">
+                <span aria-hidden="true">&larr;</span>
+                Retrocheevos
+            </a>
+            <form class="recap__user-form" id="user-form">
+                <label class="recap__visually-hidden" for="username-input">RetroAchievements username</label>
+                <input id="username-input" name="username" type="text" autocomplete="off" autocapitalize="none"
+                    spellcheck="false" placeholder="Enter a username">
+                <button class="recap__user-submit" type="submit">GO</button>
+            </form>
+            <button class="recap__refresh" id="refresh" type="button">Refresh</button>
+        </header>
+
+        <section class="recap__hero">
+            <div class="recap__avatar-wrap">
+                <img class="recap__avatar" id="avatar" alt="">
+            </div>
+            <div class="recap__hero-copy">
+                <p class="recap__eyebrow">2026 RETROACHIEVEMENTS REVIEW</p>
+                <h1 id="username">Loading...</h1>
+            </div>
+        </section>
+
+        <div class="recap__status" id="status" role="status">Loading your year...</div>
+        <section class="recap__pages" id="pages" hidden>
+            <article class="recap__section">
+                <h2>Your year in gaming</h2>
+                <div class="recap__grid" id="stats"></div>
+                <div class="recap__charts">
+                    <section class="recap__chart">
+                        <h3>Platforms</h3>
+                        <div class="recap__bars" id="platform-chart"></div>
+                    </section>
+                    <section class="recap__chart">
+                        <h3>Genres</h3>
+                        <div class="recap__bars" id="genre-chart"></div>
+                    </section>
+                    <section class="recap__chart recap__chart_wide">
+                        <h3>Unlocks by month</h3>
+                        <div class="recap__monthly-chart" id="monthly-unlocks"></div>
+                    </section>
+                </div>
+            </article>
+
+            <article class="recap__section">
+                <h2>Rarest unlocks</h2>
+                <div class="recap__cheevos" id="rarest"></div>
+            </article>
+        </section>
+    </main>
+    <script type="module" src="recap.js"></script>
+</body>
+
+</html>
