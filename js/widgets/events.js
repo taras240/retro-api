@@ -82,7 +82,7 @@ export class EventAchievements extends Widget {
                 const timeRemaining = new Date(activeUntil) - Date.now();
                 const formattedTime = formatDuration(timeRemaining / 1000);
                 const element = fromHtml(`
-                    <li.event-cheevos__cheevo.main-column-item.right-bg-icon${isUnlocked ? ".unlocked" : ""}${!isUnlockedInTime ? ".not-in-time" : ""} award-type>
+                    <li.event-cheevos__cheevo.main-column-item.right-bg-icon${isUnlocked ? ".unlocked" : ""}${!isUnlockedInTime ? ".not-in-time" : ""}>
                         <img.row-item__preview.w-4em src="${isUnlocked ? achievementBadgeUrl : achievementBadgeLockedUrl}">
                         <h3.list-item__title>
                             <a target="_blank" data-title="${lang.goToRAHint}" href="${cheevoUrl({ ID: cheevoID })}">${achievementTitle}</a>
@@ -98,6 +98,8 @@ export class EventAchievements extends Widget {
                         </p>
                     </li>
                 `);
+                element.dataset.id = cheevoID;
+                element.dataset.activeUntil = new Date(activeUntil).getTime();
                 element.style.setProperty("--percentage", percentage + "%")
                 return element;
             }
@@ -175,15 +177,22 @@ export class EventAchievements extends Widget {
         this.container.replaceChildren();
         this.container.append(await cheevosListElement(events));
     }
-}
-const unlocksCache = {
-    cachedFrom: 653435432,
-    cachedTo: 765453453,
-    unlocks: {
-        9: {
-            unlockedAt: 1234322424,
-            unlockedAtHardcore: 1234334534,
-            gameID: 1,
-        }
+    onCheevoUnlocks({ cheevos = [] }) {
+        cheevos.forEach(cheevo => {
+            if (cheevo.isEarnedHardcore) {
+                const unlockTime = new Date(cheevo.DateEarnedHardcore).getTime();
+                const cheevoElements = this.section.querySelectorAll(`li.event-cheevos__cheevo[data-id="${cheevo?.ID}"]`);
+                cheevoElements.forEach(el => {
+                    el.classList.add("unlocked");
+                    const unlockedInTime = unlockTime > Number(el.dataset.activeUntil);
+                    el.classList.toggle("not-in-time", unlockedInTime);
+                    if (unlockedInTime) {
+                        el.querySelector("p.icons-row-list")?.replaceChildren(
+                            fromHtml(badgeElements.green("Unlocked · " + new Date(cheevo.DateEarnedHardcore).toLocaleDateString()))
+                        )
+                    }
+                })
+            }
+        })
     }
 }
