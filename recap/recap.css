@@ -278,9 +278,133 @@ a {
     font-size: 0.8rem;
 }
 
+.recap__timeline-scroll,
 .recap__monthly-chart {
     width: 100%;
     overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.recap__timeline-scroll::-webkit-scrollbar,
+.recap__monthly-chart::-webkit-scrollbar {
+    display: none;
+}
+
+.recap__timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(3.5rem, max-content));
+    gap: 0.5rem;
+    width: max-content;
+    min-width: 720px;
+    margin-inline: auto;
+    padding: 0 0.25rem;
+}
+
+.recap__timeline::before {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 1.55rem;
+    left: 0.25rem;
+    height: 2px;
+    background: linear-gradient(90deg, #48a9d2, var(--pixel-accent));
+    content: "";
+}
+
+.recap__timeline-month {
+    display: grid;
+    grid-template-rows: minmax(9rem, auto) 1.5rem;
+    min-width: 0;
+}
+
+.recap__timeline-games {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0 0.15rem 0.7rem;
+    min-height: 9rem;
+}
+
+.recap__timeline-icon-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.recap__timeline-item {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    flex: 0 0 4rem;
+    cursor: help;
+}
+
+.recap__timeline-tooltip {
+    position: fixed;
+    z-index: 10000;
+    width: max-content;
+    max-width: min(25rem, calc(100vw - 2rem));
+    max-height: min(25rem, 60vh);
+    overflow-y: auto;
+    border: 2px solid var(--pixel-blue);
+    border-radius: 0;
+    background: #10152a;
+    box-shadow: 4px 4px 0 var(--pixel-shadow);
+    color: #fff4d6;
+    font-size: 0.8rem;
+    padding: 0.75rem 1rem;
+    white-space: pre-line;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 150ms ease;
+}
+
+.recap__timeline-tooltip[hidden] {
+    display: none;
+}
+
+.recap__timeline-game {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    border: 2px solid var(--pixel-blue);
+    background: #10152a;
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+    image-rendering: pixelated;
+    object-fit: cover;
+    transition: transform 150ms ease;
+}
+
+.recap__timeline-game_mastered {
+    border: 2px solid #ffd166;
+    box-shadow: 0 0 0 1px #8f6414, 2px 2px 0 var(--pixel-shadow);
+}
+
+.recap__timeline-game:hover {
+    z-index: 2;
+    transform: translateY(-3px) scale(1.08);
+}
+
+.recap__timeline-label {
+    z-index: 1;
+    color: #aab4d2;
+    font-size: 0.75rem;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.recap__timeline-empty {
+    padding: 4rem 0;
+    color: #aab4d2;
+    text-align: center;
 }
 
 .recap__monthly-bars {

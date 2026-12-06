@@ -3,11 +3,12 @@ import { initRaapi, raapi } from "../js/api/index.js";
 import { RA_PLATFORM_CODES } from "../js/enums/RAPlatforms.js";
 import { GAME_GENRE_CODES } from "../js/enums/gameGenres.js";
 import { gamesFromJson } from "../js/functions/gamesJson.js";
-import { cheevoImageUrl } from "../js/functions/raLinks.js";
+import { cheevoImageUrl, gameImageUrl } from "../js/functions/raLinks.js";
 import { delay } from "../js/functions/delay.js";
+import { GAME_AWARD_TYPES } from "../js/enums/gameAwards.js";
 
 const YEAR = 2026;
-const CACHE_KEY = `recap${YEAR}V9`;
+const CACHE_KEY = `recap${YEAR}V11`;
 window.APIEvents = {
     dispatchEvent: () => { }
 };
@@ -22,6 +23,8 @@ const elements = {
     stats: document.querySelector("#stats"),
     platformChart: document.querySelector("#platform-chart"),
     genreChart: document.querySelector("#genre-chart"),
+    masteredTimeline: document.querySelector("#mastered-timeline"),
+    beatenTimeline: document.querySelector("#beaten-timeline"),
     monthlyUnlocks: document.querySelector("#monthly-unlocks"),
     rarest: document.querySelector("#rarest"),
     refresh: document.querySelector("#refresh"),
@@ -148,6 +151,7 @@ async function getData(config, forceUpdate, username) {
         && Array.isArray(config._cfg[cacheKey]?.rarest)
         && Array.isArray(config._cfg[cacheKey]?.platformChart)
         && Array.isArray(config._cfg[cacheKey]?.genreChart)
+        && Array.isArray(config._cfg[cacheKey]?.timelineGames)
         && Array.isArray(config._cfg[cacheKey]?.monthlyUnlocks)
         && Array.isArray(config._cfg[cacheKey]?.gamingStreakGameTitles)
         && Object.hasOwn(config._cfg[cacheKey], "gamingStreakPeriod")) {
@@ -235,6 +239,30 @@ async function getData(config, forceUpdate, username) {
         platformID => RA_PLATFORM_CODES[platformID]?.Name ?? `Platform ${platformID}`
     );
     const genreChart = topSeven(genreCounts);
+    const gamesByID = new Map(games.map(game => [Number(game.ID), game]));
+    const timelineGamesByAward = new Map();
+    for (const award of awards) {
+        if (![GAME_AWARD_TYPES.BEATEN, GAME_AWARD_TYPES.MASTERED].includes(award.award)) continue;
+        const gameID = Number(award.AwardData ?? award.ID);
+        const game = gamesByID.get(gameID);
+        const date = getCalendarDate(award.AwardedAt);
+        if (!game?.ImageIcon || !date) continue;
+
+        const timelineGame = {
+            id: gameID,
+            title: game.Title ?? award.GameTitle ?? "Unknown game",
+            image: gameImageUrl(game.ImageIcon),
+            date,
+            mastered: award.award === GAME_AWARD_TYPES.MASTERED
+        };
+        const awardKey = `${gameID}:${award.award}`;
+        const existing = timelineGamesByAward.get(awardKey);
+        if (!existing || date > existing.date) {
+            timelineGamesByAward.set(awardKey, timelineGame);
+        }
+    }
+    const timelineGames = [...timelineGamesByAward.values()]
+        .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 
     const rarest = achievements
         .filter(item => item.Points > 0)
@@ -276,6 +304,7 @@ async function getData(config, forceUpdate, username) {
         topGenre: Object.entries(genreCounts).sort((a, b) => b[1] - a[1])[0]?.[0],
         platformChart,
         genreChart,
+        timelineGames,
         monthlyUnlocks,
         topMonth: topMonth?.[0],
         monthAchievements: topMonth?.[1]?.count ?? 0,
@@ -308,6 +337,57 @@ function barChart(items, element) {
     `).join("");
 }
 
+function gameTimeline(games, element, awardType) {
+    if (!Array.isArray(games) || !games.length) {
+        element.innerHTML = `<div class="recap__timeline-empty">No games ${awardType.toLowerCase()} during ${YEAR}.</div>`;
+        return;
+    }
+
+    const gamesByMonth = Array.from({ length: 12 }, () => []);
+    for (const game of games) {
+        const month = Number(game.date.slice(5, 7)) - 1;
+        if (month >= 0 && month < gamesByMonth.length) gamesByMonth[month].push(game);
+    }
+
+    element.innerHTML = gamesByMonth.map((monthGames, monthIndex) => {
+        const iconColumns = [];
+        for (let index = 0; index < monthGames.length; index += 3) {
+            iconColumns.push(monthGames.slice(index, index + 3));
+        }
+
+        return `
+            <div class="recap__timeline-month">
+                <div class="recap__timeline-games">
+                    ${iconColumns.map(column => `
+                        <div class="recap__timeline-icon-column">
+                            ${column.map(game => {
+                                const tooltip = `${game.title} — ${awardType}, ${game.date}`;
+                                return `
+                                    <span
+                                        class="recap__timeline-item"
+                                        tabindex="0"
+                                        role="img"
+                                        aria-label="${escapeAttribute(tooltip)}"
+                                        data-tooltip="${escapeAttribute(tooltip)}"
+                                    >
+                                        <img
+                                            class="recap__timeline-game${game.mastered ? " recap__timeline-game_mastered" : ""}"
+                                            src="${escapeAttribute(game.image)}"
+                                            alt=""
+                                            loading="lazy"
+                                        >
+                                    </span>
+                                `;
+                            }).join("")}
+                        </div>
+                    `).join("")}
+                </div>
+                <span class="recap__timeline-label">${new Date(YEAR, monthIndex, 1).toLocaleString("en-US", { month: "short" })}</span>
+            </div>
+        `;
+    }).join("");
+}
+
 function monthlyUnlockChart(items, element) {
     if (!Array.isArray(items) || !items.length || !items.some(item => item.count > 0)) {
         element.innerHTML = `<div class="recap__monthly-empty">No achievement unlocks recorded yet.</div>`;
@@ -334,6 +414,7 @@ function render(data) {
     data.rarest = Array.isArray(data.rarest) ? data.rarest : [];
     data.platformChart = Array.isArray(data.platformChart) ? data.platformChart : [];
     data.genreChart = Array.isArray(data.genreChart) ? data.genreChart : [];
+    data.timelineGames = Array.isArray(data.timelineGames) ? data.timelineGames : [];
     data.monthlyUnlocks = Array.isArray(data.monthlyUnlocks) ? data.monthlyUnlocks : [];
 
     if (data.topGenre != null && !Number.isNaN(Number(data.topGenre))) {
@@ -368,6 +449,8 @@ function render(data) {
 
     barChart(data.platformChart, elements.platformChart);
     barChart(data.genreChart, elements.genreChart);
+    gameTimeline(data.timelineGames.filter(game => game.mastered), elements.masteredTimeline, "mastered");
+    gameTimeline(data.timelineGames.filter(game => !game.mastered), elements.beatenTimeline, "beaten");
     monthlyUnlockChart(data.monthlyUnlocks, elements.monthlyUnlocks);
 
     elements.rarest.innerHTML = data.rarest.map(item => {
@@ -440,7 +523,96 @@ async function load(forceUpdate = false, username = currentUsername) {
     }
 }
 
+function enableHorizontalWheelScroll() {
+    document.querySelectorAll(".recap__timeline-scroll, .recap__monthly-chart").forEach(scroller => {
+        scroller.addEventListener("wheel", event => {
+            const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+                ? event.deltaX
+                : event.deltaY;
+            const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+            if (maxScroll === 0) return;
+
+            event.preventDefault();
+            scroller.scrollLeft = Math.min(maxScroll, Math.max(0, scroller.scrollLeft + delta));
+        }, { passive: false });
+    });
+}
+
+function enableTimelineTooltips() {
+    const tooltip = document.createElement("div");
+    tooltip.id = "recap-timeline-tooltip";
+    tooltip.className = "recap__timeline-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    document.body.append(tooltip);
+
+    let activeItem = null;
+    const positionTooltip = () => {
+        if (!activeItem || tooltip.hidden) return;
+
+        const bounds = activeItem.getBoundingClientRect();
+        const padding = 12;
+        const left = Math.max(
+            padding,
+            Math.min(
+                bounds.left + (bounds.width - tooltip.offsetWidth) / 2,
+                window.innerWidth - tooltip.offsetWidth - padding
+            )
+        );
+        let top = bounds.top - tooltip.offsetHeight - padding;
+        if (top < padding) top = bounds.bottom + padding;
+        top = Math.max(padding, Math.min(top, window.innerHeight - tooltip.offsetHeight - padding));
+
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+    };
+    const showTooltip = item => {
+        if (activeItem === item) return;
+        activeItem?.removeAttribute("aria-describedby");
+        activeItem = item;
+        tooltip.textContent = item.dataset.tooltip;
+        item.setAttribute("aria-describedby", tooltip.id);
+        tooltip.hidden = false;
+        positionTooltip();
+    };
+    const hideTooltip = item => {
+        if (activeItem !== item || item.matches(":hover") || item === document.activeElement) return;
+        item.removeAttribute("aria-describedby");
+        activeItem = null;
+        tooltip.hidden = true;
+    };
+    const getTimelineItem = target => target instanceof Element
+        ? target.closest(".recap__timeline-item[data-tooltip]")
+        : null;
+
+    elements.pages.addEventListener("pointerover", event => {
+        const item = getTimelineItem(event.target);
+        if (item) showTooltip(item);
+    });
+    elements.pages.addEventListener("pointerout", event => {
+        const item = getTimelineItem(event.target);
+        if (item && !(event.relatedTarget instanceof Node && item.contains(event.relatedTarget))) {
+            hideTooltip(item);
+        }
+    });
+    elements.pages.addEventListener("focusin", event => {
+        const item = getTimelineItem(event.target);
+        if (item) showTooltip(item);
+    });
+    elements.pages.addEventListener("focusout", event => {
+        const item = getTimelineItem(event.target);
+        if (item && !(event.relatedTarget instanceof Node && item.contains(event.relatedTarget))) {
+            hideTooltip(item);
+        }
+    });
+
+    window.addEventListener("resize", positionTooltip);
+    document.addEventListener("scroll", positionTooltip, true);
+}
+
 async function initialize() {
+    enableHorizontalWheelScroll();
+    enableTimelineTooltips();
     const config = new Config();
     await config.ready;
     window.recapConfig = config;
