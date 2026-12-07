@@ -47,7 +47,7 @@ export function cheevoPopupElement(cheevo, isFixed = false) {
             <div class="icons">
                 ${signedIcons.points(cheevo.Points)}
                 ${signedIcons.retropoints(cheevo.TrueRatio)}
-                ${signedIcons.rarity(cheevo.rateEarnedHardcore)}
+                ${signedIcons.rarity(cheevo.rateEarnedHardcore, false)}
                 ${signedIcons.retroRatio(cheevo.retroRatio)}
                 ${icons.cheevoType(cheevo.Type)}
                 ${badgeElements.difficultBadge(cheevo.difficulty)}

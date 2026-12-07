@@ -23,14 +23,14 @@ export const signedIcons = {
         hint: lang.points,
     }),
     retropoints: (retropoints) => signedIconTemplate({ icon: getIconSet().retropoints, label: retropoints, hint: lang.retropoints }),
-    rarity: (rateEarned) => {
+    rarity: (rateEarned, isColored = true) => {
         const unlockRate = parseFloat(rateEarned) || 0;
         const rarity = unlockRate <= config.RARE_RATE ? "rare" : unlockRate <= config.UNCOMMON_RATE ? "uncommon" : unlockRate <= 15 ? "common" : "ordinary"
         return signedIconTemplate({
             icon: getIconSet()[`rarity-${rarity}`] ?? getIconSet().rarity,
             label: rateEarned,
             hint: lang.unlockRate,
-            classList: [rarity]
+            classList: [isColored ? rarity : ""]
         })
     },
     gameRatio: (retroRatio) => signedIconTemplate({
