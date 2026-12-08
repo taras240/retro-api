@@ -1021,7 +1021,7 @@ export class Target extends Widget {
                 await delay(3000);
             }
         };
-        this.container.scrollTo({
+        this.uiProps.autoscroll && this.container.scrollTo({
             top: scrollPosition,
             behavior: "smooth",
         });
