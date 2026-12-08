@@ -12,7 +12,7 @@ import { ICON_STYLES } from "./enums/iconStyles.js";
 
 let CONFIG_FILE_NAME = "retroApiConfig";
 const CACHE_FILE_NAME = "raApiCache";
-const CONFIG_VERSION = 3.14;
+const CONFIG_VERSION = 3.15;
 export class Config {
   RARE_RATE = 3;
   UNCOMMON_RATE = 10;
@@ -253,6 +253,14 @@ export class Config {
   fixConfig = () => {
     if (this.version === CONFIG_VERSION) return;
     try {
+      const cheevosWidget = this._cfg?.ui?.achievements_section;
+      if (cheevosWidget) {
+        cheevosWidget.ACHIV_MIN_SIZE && (cheevosWidget.cheevoSize = cheevosWidget.ACHIV_MIN_SIZE);
+      }
+      const cheevosWidget2 = this._cfg?.ui?.["achievements_section-1"];
+      if (cheevosWidget2) {
+        cheevosWidget2.ACHIV_MIN_SIZE && (cheevosWidget2.cheevoSize = cheevosWidget2.ACHIV_MIN_SIZE);
+      }
       const autoPause = this._cfg?.settings?.pauseIfOffline ?? true;
       const autoStart = this._cfg?.settings?.startOnLoad ?? true;
       let watcherMode = WATCHER_MODES.auto;

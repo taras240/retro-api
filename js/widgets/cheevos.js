@@ -66,23 +66,22 @@ export class AchievementsBlock extends Widget {
                         checked: this.uiProps.horizontalScroll,
                         onChange: (event) => this.uiProps.horizontalScroll = event.currentTarget.checked,
                     },
+
                     {
-                        prefix: lang.minSize,
+                        prefix: lang.cheevoSize,
                         postfix: "px",
                         type: inputTypes.NUM_INPUT,
-                        id: "menu_min-size",
-                        label: lang.minSize,
-                        value: this.uiProps.ACHIV_MIN_SIZE,
-                        onInput: (event) => this.uiProps.ACHIV_MIN_SIZE = event.currentTarget.value,
+                        label: lang.cheevoSize,
+                        hint: lang.cheevoSize,
+                        value: this.uiProps.cheevoSize,
+                        onInput: (event) => this.uiProps.cheevoSize = event.currentTarget.value,
                     },
                     {
-                        prefix: lang.maxSize,
-                        postfix: "px",
-                        type: inputTypes.NUM_INPUT,
-                        id: "menu_max-size",
-                        label: lang.maxSize,
-                        value: this.uiProps.ACHIV_MAX_SIZE,
-                        onInput: (event) => this.uiProps.ACHIV_MAX_SIZE = event.currentTarget.value,
+                        type: inputTypes.CHECKBOX,
+                        label: lang.fitCheevosSize,
+                        hint: lang.fitCheevosSizeHint,
+                        checked: this.uiProps.fitCheevosSize,
+                        onChange: (event) => this.uiProps.fitCheevosSize = event.currentTarget.checked,
                     },
 
                     {
@@ -304,9 +303,7 @@ export class AchievementsBlock extends Widget {
         width: "350px",
         height: "600px",
         // overlayType: overlayNames.BORDER,
-        ACHIV_MIN_SIZE: 60,
-        ACHIV_MAX_SIZE: 128,
-        stretchAchievements: true,
+        stretchAchievements: false,
         isGrouping: false,
         groupBy: CHEEVO_GROUPS.UNLOCK_STATUS,
         autoscroll: true,
@@ -330,14 +327,10 @@ export class AchievementsBlock extends Widget {
         cropOffset: 0,
         horizontalScroll: false,
         highlightCurrentLevel: true,
+        cheevoSize: 60,
+        fitCheevosSize: true,
     }
     uiSetCallbacks = {
-        ACHIV_MIN_SIZE(value) {
-            this.fitCheevoSize();
-        },
-        ACHIV_MAX_SIZE(value) {
-            this.fitCheevoSize();
-        },
         isGrouping(value) {
             if (value) this.uiProps.horizontalScroll = false;
             this.groupCheevos();
@@ -396,17 +389,21 @@ export class AchievementsBlock extends Widget {
         },
         horizontalScroll(value) {
             this.setElementsValues();
+            this.fitCheevoSize();
             this.autoscroll?.stop(true);
             this.autoscroll = null;
             this.startAutoScroll();
             if (value) this.uiProps.isGrouping = false;
-        }
+        },
+        cheevoSize(value) {
+            this.fitCheevoSize();
+        },
+        fitCheevosSize() {
+            this.fitCheevoSize();
+        },
     };
     uiValuePreprocessors = {
-        ACHIV_MIN_SIZE(value) {
-            return (value <= 10) ? 10 : value;
-        },
-        ACHIV_MAX_SIZE(value) {
+        cheevoSize(value) {
             return (value <= 20) ? 20 : value;
         },
         reverseSort(value) {
@@ -530,12 +527,10 @@ export class AchievementsBlock extends Widget {
         if (this.uiProps.stretchAchievements) {
             this.container.style.alignContent = "space-around";
             this.container.style.justifyContent = "space-around";
-            this.container.style.gap = "var(--row-gap) var(--column-gap)";
         }
         else {
             this.container.style.alignContent = "start";
             this.container.style.justifyContent = "center";
-            this.container.style.gap = `${this.uiProps.cheevosMargin}px`;
         }
     }
     setValues() {
@@ -699,88 +694,45 @@ export class AchievementsBlock extends Widget {
     }
 
     fitCheevoSize(isLoadDynamic = false) {
-        const maxSize = +this.uiProps.ACHIV_MAX_SIZE;
-        const minSize = +this.uiProps.ACHIV_MIN_SIZE;
-        const margin = +this.uiProps.cheevosMargin;
-        const isHorizontal = this.uiProps.horizontalScroll;
-        const normalizeCheevoSize = (size) => {
-            return Math.max(
-                minSize,
-                Math.min(size, maxSize))
-        }
+        const setLayout = (size, gap) => {
+            this.section.style.setProperty("--cheevo-size", `${size}px`);
+            section.offsetHeight;
+        };
         // Отримання посилання на блок досягнень та його дочірні елементи
         const { section, container, sectionID } = this;
 
-        container.style.flex = "1";
-        const windowHeight = container.clientHeight;
-        const windowWidth = container.clientWidth;
-        container.style.flex = "";
+        const maxSize = +this.uiProps.cheevoSize * 1.5;
+        const minSize = +this.uiProps.cheevoSize;
+        const margin = +this.uiProps.cheevosMargin;
+        const isHorizontal = this.uiProps.horizontalScroll;
 
-        const cheevoElements = container.querySelectorAll(`${CHEEVO_CLASSNAME}:not(.removed, .hidden-group, .hidden-set)`);
-        const cheevosCount = cheevoElements.length;
-        // Перевірка, чи є елементи в блоці досягнень
-        if (cheevosCount === 0) return;
-        // Початкова ширина досягнення для розрахунку
-        let achivWidth = Math.floor(
-            Math.sqrt((windowWidth * windowHeight) / cheevosCount)
-        );
+        if (!this.uiProps.fitCheevosSize) {
+            setLayout(this.uiProps.cheevoSize, margin);
+            return;
+        }
+        else {
+            container.style.flex = "1";
+            const windowHeight = container.clientHeight;
+            const windowWidth = container.clientWidth;
+            container.style.flex = "";
 
-        const containerScrollSize = () => isHorizontal ? container.scrollWidth : container.scrollHeight;
-        const containerOffsetSize = isHorizontal ? container.offsetWidth : container.offsetHeight;
-        const setLayout = (size, gap) => {
-            this.section.style.setProperty("--achiv-height", `${size}px`);
-            this.section.style.setProperty("--row-gap", `${gap}px`);
-            this.section.style.setProperty("--column-gap", `${gap}px`);
-            container.style.gap = `${gap}px`;
-            section.offsetHeight;
-        };
-        const overflows = () => containerScrollSize() > containerOffsetSize;
+            const cheevoElements = container.querySelectorAll(`${CHEEVO_CLASSNAME}:not(.removed, .hidden-group, .hidden-set)`);
+            const cheevosCount = cheevoElements.length;
 
-        achivWidth = normalizeCheevoSize(achivWidth);
-        setLayout(achivWidth, margin);
-        while (overflows() && achivWidth >= minSize) {
-            achivWidth--;
-            setLayout(achivWidth, margin);
+            // Перевірка, чи є елементи в блоці досягнень
+            if (cheevosCount === 0) return;
+
+
+            const containerOffsetSize = isHorizontal ? container.offsetHeight : container.offsetWidth;
+            const containerScrollSize = () => isHorizontal ? container.scrollWidth : container.scrollHeight;
+
+            //Розрахунок розміру досягнення, враховуючи поточну кількість елементів в рядку або стовпці
+            const elementsInRow = parseInt((containerOffsetSize + margin) / (minSize + margin));
+            const calculatedSize = parseInt((containerOffsetSize - (elementsInRow - 1) * margin) / elementsInRow);
+
+            setLayout(calculatedSize, margin);
         }
 
-        let gap = margin;
-        let crossGap = margin;
-        if (overflows()) {
-            setLayout(minSize, margin);
-            if (!overflows()) {
-                let low = minSize;
-                let high = maxSize;
-                while (low < high) {
-                    const candidate = Math.ceil((low + high) / 2);
-                    setLayout(candidate, margin);
-                    if (overflows()) {
-                        high = candidate - 1;
-                    }
-                    else {
-                        low = candidate;
-                    }
-                }
-                achivWidth = Math.floor((minSize + low) / 2);
-            }
-
-            const crossSize = isHorizontal ? windowHeight : windowWidth;
-            const itemsInCrossAxis = Math.max(
-                1,
-                Math.floor((crossSize + margin) / (achivWidth + margin))
-            );
-            if (itemsInCrossAxis > 1) {
-                const availableCrossSize = crossSize - itemsInCrossAxis * achivWidth;
-                const calculatedGap = availableCrossSize / (itemsInCrossAxis - 1);
-                crossGap = Math.min(margin + 10, Math.max(margin, calculatedGap));
-            }
-            gap = crossGap;
-        }
-
-        this.section.style.setProperty("--achiv-height", achivWidth + "px");
-        this.section.style.setProperty("--row-gap", `${isHorizontal ? crossGap : gap}px`);
-        this.section.style.setProperty("--column-gap", `${isHorizontal ? gap : crossGap}px`);
-        container.style.rowGap = `${isHorizontal ? crossGap : gap}px`;
-        container.style.columnGap = `${isHorizontal ? gap : crossGap}px`;
     }
     autoscroll;
     startAutoScroll() {

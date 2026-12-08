@@ -18,8 +18,6 @@
     "showMario": "Show Mario",
     "autoscroll": "Autoscroll",
     "stretch": "Stretch Content",
-    "minSize": "Min Size",
-    "maxSize": "Max Size",
     "overlaySet": "Overlay Set",
     "showOverlay": "Overlay",
     "latest": "Unlock Date",
@@ -422,5 +420,8 @@
     "showErrors": "Show Errors",
     "translateCheevos": "Translate Cheevos",
     "translateCheevosHint": "Use the browser's built-in tanslation model to translate achievements.(Chrome only)",
-    "lastUnlocked": "Last Unlocked"
+    "lastUnlocked": "Last Unlocked",
+    "cheevoSize": "Cheevo Size",
+    "fitCheevosSize": "Auto-fit size",
+    "fitCheevosSizeHint": "Increases achievement size so they fill the container's full width/height."
 }

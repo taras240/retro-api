@@ -245,7 +245,7 @@ export function smb3UnlockAnimation() {
             const showCoin = async (cheevoBox) => {
                 const coin = document.createElement("div");
                 coin.classList.add("coin__container");
-                coin.style.setProperty("--achiv-height", `${boxSizes.height}px`)
+                coin.style.setProperty("--cheevo-size", `${boxSizes.height}px`)
 
                 const coins = cheevoBox.dataset.TrueRatio;
                 coin.innerHTML = `

@@ -150,7 +150,7 @@
 }
 
 .preview-container {
-  height: var(--achiv-height);
+  height: var(--cheevo-size);
   aspect-ratio: 1;
   position: relative;
   overflow: hidden;
@@ -160,7 +160,7 @@
 }
 
 .cheevo-block.overlay .prev-lock-overlay {
-  --font-size: calc(var(--achiv-height)/7);
+  --font-size: calc(var(--cheevo-size)/7);
   display: block;
   position: absolute;
   bottom: 0;
@@ -290,7 +290,7 @@
 }
 
 .mario__container {
-  width: calc(var(--achiv-height));
+  width: calc(var(--cheevo-size));
   aspect-ratio: 1;
   background-size: contain;
   background-position: center;
@@ -300,8 +300,8 @@
 .coin__container {
   --frame-duration: 50ms;
   --coin-anim-duration: 750ms;
-  height: calc(var(--achiv-height) / 2);
-  width: var(--achiv-height);
+  height: calc(var(--cheevo-size) / 2);
+  width: var(--cheevo-size);
 }
 
 .coins__coin {
@@ -323,7 +323,7 @@
   top: 0%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: calc(var(--achiv-height) / 3);
+  font-size: calc(var(--cheevo-size) / 3);
   background-color: black;
   border-radius: 5px;
   padding: 0 0.25em 0.25em 0;
@@ -416,7 +416,7 @@
 
   20% {
     opacity: 1;
-    margin-top: calc(0px - var(--achiv-height) * 0.2);
+    margin-top: calc(0px - var(--cheevo-size) * 0.2);
   }
 
   60% {
@@ -424,7 +424,7 @@
   }
 
   100% {
-    margin-top: calc(0px - var(--achiv-height));
+    margin-top: calc(0px - var(--cheevo-size));
     opacity: 0;
   }
 }
@@ -507,14 +507,14 @@
 
 @keyframes grow-anim {
   to {
-    width: var(--achiv-height);
+    width: var(--cheevo-size);
   }
 }
 
 .shrink-element {
   opacity: 0;
   height: 20px;
-  width: var(--achiv-height);
+  width: var(--cheevo-size);
   animation: shrink-anim var(--duration) linear forwards;
 }
 
@@ -623,4 +623,5 @@
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-evenly;
+  gap: var(--cheevos-margin);
 }
