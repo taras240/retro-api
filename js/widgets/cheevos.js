@@ -17,6 +17,7 @@ import { showComments } from "../components/comments.js";
 import { contextSetsMenu } from "../functions/settings/subsetSettings.js";
 import { cheevoImageUrl } from "../functions/raLinks.js";
 import { fromHtml } from "../functions/html.js";
+import { cheevoAlignTypes } from "../enums/cheevosAlignTypes.js";
 
 const CHEEVO_CLASSNAME = ".cheevo-block";
 
@@ -56,12 +57,6 @@ export class AchievementsBlock extends Widget {
                     },
                     {
                         type: inputTypes.CHECKBOX,
-                        label: lang.stretch,
-                        checked: this.uiProps.stretchAchievements,
-                        onChange: (event) => this.uiProps.stretchAchievements = event.currentTarget.checked,
-                    },
-                    {
-                        type: inputTypes.CHECKBOX,
                         label: lang.horizontalScroll,
                         checked: this.uiProps.horizontalScroll,
                         onChange: (event) => this.uiProps.horizontalScroll = event.currentTarget.checked,
@@ -92,6 +87,32 @@ export class AchievementsBlock extends Widget {
                         label: lang.cheevosMargin,
                         value: this.uiProps.cheevosMargin,
                         onInput: (event) => this.uiProps.cheevosMargin = event.currentTarget.value,
+                    },
+                    {
+                        type: inputTypes.SELECTOR,
+                        label: lang.alignType,
+                        elements: [
+                            ...Object.keys(cheevoAlignTypes).map(alignType => ({
+                                type: inputTypes.RADIO,
+                                name: "context_align-type",
+                                id: `context_align-type-${alignType}`,
+                                label: alignType,
+                                checked: this.uiProps.alignType === alignType,
+                                onChange: () => this.uiProps.alignType = alignType,
+                            }))
+                        ],
+                        onClick: (event) => ui.showContextmenu({
+                            event, menuItems: [
+                                ...Object.keys(cheevoAlignTypes).map(alignType => ({
+                                    type: inputTypes.RADIO,
+                                    name: "context_align-type",
+                                    id: `context_align-type-${alignType}`,
+                                    label: alignType,
+                                    checked: this.uiProps.alignType === alignType,
+                                    onChange: () => this.uiProps.alignType = alignType,
+                                }))
+                            ]
+                        }),
                     },
                     {
                         type: inputTypes.CHECKBOX,
@@ -329,6 +350,7 @@ export class AchievementsBlock extends Widget {
         highlightCurrentLevel: true,
         cheevoSize: 60,
         fitCheevosSize: true,
+        alignType: Object.keys(cheevoAlignTypes)[0],
     }
     uiSetCallbacks = {
         isGrouping(value) {
@@ -524,14 +546,15 @@ export class AchievementsBlock extends Widget {
         this.section.classList.toggle("horizontal-scroll", this.uiProps.horizontalScroll);
         this.section.style.setProperty("--cheevos-margin", `${this.uiProps.cheevosMargin}px`);
         this.section.style.setProperty("--crop-offset", `${this.uiProps.cropOffset}px`);
-        if (this.uiProps.stretchAchievements) {
-            this.container.style.alignContent = "space-around";
-            this.container.style.justifyContent = "space-around";
-        }
-        else {
-            this.container.style.alignContent = "start";
-            this.container.style.justifyContent = "center";
-        }
+        const [alignContent, justifyContent] = cheevoAlignTypes[this.uiProps.alignType] ?? Object.keys(cheevoAlignTypes)[0];
+        this.container.style.alignContent = alignContent;
+        this.container.style.justifyContent = justifyContent;
+        // if (this.uiProps.stretchAchievements) {
+        //     this.container.style.alignContent = "space-around";
+        //     this.container.style.justifyContent = "space-around";
+        // }
+        // else {
+        // }
     }
     setValues() {
         this.applyPosition();

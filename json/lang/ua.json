@@ -400,5 +400,17 @@
     "heatmap": "Теплова карта",
     "rareUnlock": "Рідкісних: {{rareCount}}",
     "rareCountHint": "Розблоковані досягнення з часткою глобальних розблокувань меншою за {{rareRate}}%",
-    "legendGamesCount": "{{count}} ігор"
+    "legendGamesCount": "{{count}} ігор",
+    "alignType": "Тип вирівнювання",
+    "cheevoSize": "Розмір досягнення",
+    "fitCheevosSize": "Автопідбір розміру",
+    "fitCheevosSizeHint": "Збільшує розмір досягнення, щоб заповнити всю ширину/висоту контейнера.",
+    "highlightCurrentLevel": "Підсвічувати поточний рівень",
+    "lastUnlocked": "Останнє здобуте",
+    "showErrors": "Показувати помилки",
+    "tags": "Теги",
+    "thick": "Товстий",
+    "toggleFilterPanel": "Показати або приховати панель фільтрів",
+    "translateCheevos": "Перекладати досягнення",
+    "translateCheevosHint": "Використовувати вбудовану в браузер модель перекладу для перекладу досягнень (лише Chrome)",
 }

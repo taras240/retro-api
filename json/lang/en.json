@@ -423,5 +423,6 @@
     "lastUnlocked": "Last Unlocked",
     "cheevoSize": "Cheevo Size",
     "fitCheevosSize": "Auto-fit size",
-    "fitCheevosSizeHint": "Increases achievement size so they fill the container's full width/height."
+    "fitCheevosSizeHint": "Increases achievement size so they fill the container's full width/height.",
+    "alignType": "Align type"
 }
