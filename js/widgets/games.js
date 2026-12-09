@@ -132,11 +132,9 @@ export class Games extends Widget {
                 type: inputTypes.SELECTOR,
                 label: lang.sort,
                 id: "games__sort-selector",
-                onClick: (event) => ui.showContextmenu({
-                    event, menuItems: [
-                        ...this.sortGamesMenu(),
-                    ]
-                }),
+                elements: [
+                    ...this.sortGamesMenu()
+                ]
             },
             {
                 type: inputTypes.CHECKBOX,

@@ -101,18 +101,6 @@ export class AchievementsBlock extends Widget {
                                 onChange: () => this.uiProps.alignType = alignType,
                             }))
                         ],
-                        onClick: (event) => ui.showContextmenu({
-                            event, menuItems: [
-                                ...Object.keys(cheevoAlignTypes).map(alignType => ({
-                                    type: inputTypes.RADIO,
-                                    name: "context_align-type",
-                                    id: `context_align-type-${alignType}`,
-                                    label: alignType,
-                                    checked: this.uiProps.alignType === alignType,
-                                    onChange: () => this.uiProps.alignType = alignType,
-                                }))
-                            ]
-                        }),
                     },
                     {
                         type: inputTypes.CHECKBOX,

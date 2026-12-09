@@ -28,56 +28,50 @@ export class Settings extends Widget {
                         type: inputTypes.SELECTOR,
                         label: lang.uiLayouts,
                         id: "settings_ui-preset-selector",
-                        onClick: (event) => ui.showContextmenu({
-                            event, menuItems: [
-                                ...Object.keys(uiLayouts).map(presetName => ({
-                                    type: inputTypes.RADIO,
-                                    name: "context_ui-preset",
-                                    id: `context_ui-preset-${presetName}`,
-                                    label: presetName,
-                                    checked: config.uiLayoutName === presetName,
-                                    onChange: () => config.uiLayoutName = presetName,
-                                }))]
-                        }),
+                        elements: [
+                            ...Object.keys(uiLayouts).map(presetName => ({
+                                type: inputTypes.RADIO,
+                                name: "context_ui-preset",
+                                id: `context_ui-preset-${presetName}`,
+                                label: presetName,
+                                checked: config.uiLayoutName === presetName,
+                                onChange: () => config.uiLayoutName = presetName,
+                            }))]
                     },
                     {
                         type: inputTypes.SELECTOR,
                         label: lang.iconStyle,
                         id: "settings_icon-style",
-                        onClick: (event) => ui.showContextmenu({
-                            event, menuItems: Object.entries(ICON_STYLES).map(([styleName, style]) => ({
-                                type: inputTypes.RADIO,
-                                name: "settings_icon-style",
-                                id: `settings_icon-style-${styleName}`,
-                                label: lang[styleName],
-                                checked: configData.iconStyle === style,
-                                onChange: () => configData.iconStyle = style,
-                            }))
-                        }),
+                        elements: Object.entries(ICON_STYLES).map(([styleName, style]) => ({
+                            type: inputTypes.RADIO,
+                            name: "settings_icon-style",
+                            id: `settings_icon-style-${styleName}`,
+                            label: lang[styleName],
+                            checked: configData.iconStyle === style,
+                            onChange: () => configData.iconStyle = style,
+                        }))
                     },
                     {
                         type: inputTypes.SELECTOR,
                         label: lang.selectColors,
                         id: "settings_colors-selector",
-                        onClick: (event) => ui.showContextmenu({
-                            event, menuItems: [
-                                ...Object.keys(colorPresets).map(presetName => ({
-                                    type: inputTypes.RADIO,
-                                    name: "settings_color-scheme",
-                                    id: `settings_color-scheme-${presetName}`,
-                                    label: presetName,
-                                    checked: configData.preset === presetName,
-                                    onChange: () => configData.preset = presetName,
-                                })),
-                                {
-                                    type: inputTypes.RADIO,
-                                    name: "settings_color-scheme",
-                                    id: `settings_color-scheme-custom`,
-                                    label: "custom",
-                                    checked: configData.preset === "custom",
-                                    onChange: () => configData.preset = 'custom',
-                                }]
-                        }),
+                        elements: [
+                            ...Object.keys(colorPresets).map(presetName => ({
+                                type: inputTypes.RADIO,
+                                name: "settings_color-scheme",
+                                id: `settings_color-scheme-${presetName}`,
+                                label: presetName,
+                                checked: configData.preset === presetName,
+                                onChange: () => configData.preset = presetName,
+                            })),
+                            {
+                                type: inputTypes.RADIO,
+                                name: "settings_color-scheme",
+                                id: `settings_color-scheme-custom`,
+                                label: "custom",
+                                checked: configData.preset === "custom",
+                                onChange: () => configData.preset = 'custom',
+                            }]
 
                     },
                     {
@@ -91,17 +85,15 @@ export class Settings extends Widget {
                         type: inputTypes.SELECTOR,
                         label: lang.animType,
                         id: "settings_anims-variant",
-                        onClick: (event) => ui.showContextmenu({
-                            event, menuItems: [
-                                ...Object.values(ANIMATIONS).map(anim => ({
-                                    type: inputTypes.RADIO,
-                                    name: "settings_anim-variant",
-                                    id: `settings_anim-variant-${anim}`,
-                                    label: anim,
-                                    checked: configData.bgAnimType === anim,
-                                    onChange: () => configData.bgAnimType = anim,
-                                }))]
-                        })
+                        elements: [
+                            ...Object.values(ANIMATIONS).map(anim => ({
+                                type: inputTypes.RADIO,
+                                name: "settings_anim-variant",
+                                id: `settings_anim-variant-${anim}`,
+                                label: anim,
+                                checked: configData.bgAnimType === anim,
+                                onChange: () => configData.bgAnimType = anim,
+                            }))]
                     },
                     {
                         type: inputTypes.CHECKBOX,
@@ -176,27 +168,25 @@ export class Settings extends Widget {
                         type: inputTypes.SELECTOR,
                         label: lang.selectFont,
                         id: "settings_font-family",
-                        onClick: (event) => ui.showContextmenu({
-                            event, menuItems: [
-                                ...Object.keys(fonts).map(fontName => ({
-                                    type: inputTypes.RADIO,
-                                    name: "settings_font-family",
-                                    id: `settings_font-family-${fontName}`,
-                                    label: fontName,
-                                    checked: configData.fontFamilyName === fontName,
-                                    onChange: () => configData.fontFamilyName = fontName,
-                                }))
+                        elements: [
+                            ...Object.keys(fonts).map(fontName => ({
+                                type: inputTypes.RADIO,
+                                name: "settings_font-family",
+                                id: `settings_font-family-${fontName}`,
+                                label: fontName,
+                                checked: configData.fontFamilyName === fontName,
+                                onChange: () => configData.fontFamilyName = fontName,
+                            }))
 
-                                // {
-                                //     type: inputTypes.RADIO,
-                                //     name: "settings_font-family",
-                                //     id: "settings_font-family-Custom",
-                                //     label: "Custom",
-                                //     checked: ui.settings.FONT_NAME === "custom",
-                                //     event: "onchange=\"ui.settings.selectFont('custom');\"",
-                                // },
-                            ]
-                        })
+                            // {
+                            //     type: inputTypes.RADIO,
+                            //     name: "settings_font-family",
+                            //     id: "settings_font-family-Custom",
+                            //     label: "Custom",
+                            //     checked: ui.settings.FONT_NAME === "custom",
+                            //     event: "onchange=\"ui.settings.selectFont('custom');\"",
+                            // },
+                        ]
                     },
                     // {
                     //     type: inputTypes.SEARCH_INPUT,
@@ -298,27 +288,25 @@ export class Settings extends Widget {
                         type: inputTypes.SELECTOR,
                         label: lang.watcherMode,
                         id: "settings_watcher-mode",
-                        onClick: (event) => ui.showContextmenu({
-                            event, menuItems: [
-                                ...Object.keys(WATCHER_MODES).map(mode => ({
-                                    type: inputTypes.RADIO,
-                                    name: "settings_watcher-mode",
-                                    id: `settings_watcher-mode-${mode}`,
-                                    label: mode,
-                                    checked: configData.watcherMode === mode,
-                                    onChange: () => configData.watcherMode = mode,
-                                }))
+                        elements: [
+                            ...Object.keys(WATCHER_MODES).map(mode => ({
+                                type: inputTypes.RADIO,
+                                name: "settings_watcher-mode",
+                                id: `settings_watcher-mode-${mode}`,
+                                label: mode,
+                                checked: configData.watcherMode === mode,
+                                onChange: () => configData.watcherMode = mode,
+                            }))
 
-                                // {
-                                //     type: inputTypes.RADIO,
-                                //     name: "settings_font-family",
-                                //     id: "settings_font-family-Custom",
-                                //     label: "Custom",
-                                //     checked: ui.settings.FONT_NAME === "custom",
-                                //     event: "onchange=\"ui.settings.selectFont('custom');\"",
-                                // },
-                            ]
-                        })
+                            // {
+                            //     type: inputTypes.RADIO,
+                            //     name: "settings_font-family",
+                            //     id: "settings_font-family-Custom",
+                            //     label: "Custom",
+                            //     checked: ui.settings.FONT_NAME === "custom",
+                            //     event: "onchange=\"ui.settings.selectFont('custom');\"",
+                            // },
+                        ]
                     },
                     {
                         type: inputTypes.NUM_INPUT,

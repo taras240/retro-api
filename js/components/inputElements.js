@@ -179,7 +179,7 @@ const addEvents = (element, props) => {
         };
     }
 
-    const { onChange, onClick, onInput, type } = props;
+    const { onChange, onClick, onInput, type, elements } = props;
     if (type === inputTypes.COLOR) {
         const textInput = element.querySelector('input[type="text"]');
         const colorInput = element.querySelector('input[type="color"]');
@@ -193,8 +193,11 @@ const addEvents = (element, props) => {
             textInput.value = colorValue;
             onChange(event);
         });
-
-
+    }
+    if (type === inputTypes.SELECTOR) {
+        element.addEventListener("click", event => ui.showContextmenu({
+            event, menuItems: elements
+        }))
     }
     if (type === inputTypes.STEPPER) {
         const updateValue = (value) => {
