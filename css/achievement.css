@@ -1,4 +1,5 @@
 .cheevos_section {
+  --locked-overlay: url(../assets/img/trophy-lock.svg);
   --crop-offset: 0px;
   width: 30vw;
   height: 30vh;
@@ -159,8 +160,8 @@
   border-radius: 2px;
 }
 
-.cheevo-block.overlay .prev-lock-overlay {
-  --font-size: calc(var(--cheevo-size)/7);
+.prev-lock-overlay {
+  --font-size: calc(var(--cheevo-size)/6);
   display: block;
   position: absolute;
   bottom: 0;
@@ -177,20 +178,47 @@
   gap: 0.2em;
 }
 
-.cheevo-block.earned .prev-lock-overlay {
+.earned .prev-lock-overlay {
   opacity: 0;
 }
 
-.cheevo-block .prev-lock-overlay::before {
+.prev-lock-overlay::before {
   content: "";
   height: 60%;
   aspect-ratio: 1;
-  mask-image: url(../assets/img/trophy-lock.svg);
+  mask-image: var(--locked-overlay);
   mask-repeat: no-repeat;
   mask-size: contain;
   background-color: var(--font-color);
   z-index: 1;
   transition: .2s;
+}
+
+/* .cheevos_section[locked-type="signed"] */
+[locked-overlay="trophy"] {
+  --locked-overlay: url(../assets/img/trophy-lock.svg);
+}
+
+[locked-overlay="lock"] {
+  --locked-overlay: url(../assets/img/lock.svg);
+}
+
+[locked-overlay="signed"] .prev-lock-overlay {
+
+  height: 30%;
+}
+
+[locked-overlay="signed"] .prev-lock-overlay::before {
+  content: "LOCKED";
+  mask-image: unset;
+  font-weight: bold;
+  font-size: 1em;
+  background: unset;
+  height: 80%;
+}
+
+[locked-overlay="none"] .prev-lock-overlay {
+  display: none;
 }
 
 /* 

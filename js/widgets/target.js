@@ -21,6 +21,7 @@ import { raapi } from "../api/index.js";
 import { CheevoElement } from "../components/cheevosList/cheevoItem.js";
 import { formatText } from "../functions/formatText.js";
 import { sweepEffect } from "../components/windowEffects.js";
+import { lockedOverlayType } from "../enums/cheevoOverlayTypes.js";
 
 export class Target extends Widget {
     widgetTitle = lang.targetSectionName;
@@ -126,19 +127,45 @@ export class Target extends Widget {
                 label: lang.overlay,
                 elements: [
                     {
-                        type: inputTypes.CHECKBOX,
-                        label: lang.showOverlay,
-                        checked: this.uiProps.showPrevOverlay,
-                        onChange: (event) => this.uiProps.showPrevOverlay = event.currentTarget.checked,
+                        type: inputTypes.SELECTOR,
+                        label: lang.overlay,
+                        elements:
+                            Object.keys(lockedOverlayType).map(type => ({
+                                type: inputTypes.RADIO,
+                                name: "context-locked-overlay",
+                                label: type,
+                                checked: this.uiProps.lockedOverlay === type,
+                                onChange: (event) => this.uiProps.lockedOverlay = type,
+                            }))
+
                     },
-                    ...Object.values(imageFilters).map(filterName => ({
-                        type: inputTypes.RADIO,
-                        name: `${this.sectionID}-preview-filter`,
-                        id: `${this.sectionID}-preview-filter-${filterName}`,
-                        label: filterName,
-                        checked: this.uiProps.lockedPreviewFilter === filterName,
-                        onChange: () => this.uiProps.lockedPreviewFilter = filterName,
-                    }))]
+                    {
+                        type: inputTypes.SELECTOR,
+                        label: lang.lockedFilter,
+                        elements: Object.values(imageFilters).map(filterName => ({
+                            type: inputTypes.RADIO,
+                            name: `${this.sectionID}-preview-filter`,
+                            id: `${this.sectionID}-preview-filter-${filterName}`,
+                            label: filterName,
+                            checked: this.uiProps.lockedPreviewFilter === filterName,
+                            onChange: () => this.uiProps.lockedPreviewFilter = filterName,
+                        }))
+                    }
+                    // {
+                    //     type: inputTypes.CHECKBOX,
+                    //     label: lang.showOverlay,
+                    //     checked: this.uiProps.showPrevOverlay,
+                    //     onChange: (event) => this.uiProps.showPrevOverlay = event.currentTarget.checked,
+                    // },
+                    // ...Object.values(imageFilters).map(filterName => ({
+                    //     type: inputTypes.RADIO,
+                    //     name: `${this.sectionID}-preview-filter`,
+                    //     id: `${this.sectionID}-preview-filter-${filterName}`,
+                    //     label: filterName,
+                    //     checked: this.uiProps.lockedPreviewFilter === filterName,
+                    //     onChange: () => this.uiProps.lockedPreviewFilter = filterName,
+                    // }))
+                ]
             },
             {
                 label: lang.elements,
@@ -442,6 +469,7 @@ export class Target extends Widget {
         fontScale: 1.0,
         iconScale: 0.85,
         cropOffset: 0,
+        lockedOverlay: lockedOverlayType.trophy,
     }
     uiSetCallbacks = {
         autoscroll(value) {
@@ -499,7 +527,10 @@ export class Target extends Widget {
         },
         showFilterPanel(value) {
             this.section.classList.toggle("show-filter-panel", value);
-        }
+        },
+        lockedOverlay(value) {
+            this.section.setAttribute("locked-overlay", value);
+        },
 
     };
     uiValuePreprocessors = {
@@ -934,19 +965,20 @@ export class Target extends Widget {
     }
     setElementsValues() {
         this.section.style.setProperty("--font-size", `${this.uiProps.fontScale}em`);
-        this.section.style.setProperty("--icon-size", `${5 * this.uiProps.iconScale}em`);
+        this.section.style.setProperty("--cheevo-size", `${5 * this.uiProps.iconScale}em`);
         this.section.classList.toggle("show-events", this.uiProps.showEvents);
         this.section.classList.toggle("compact-header", !this.uiProps.showHeader);
         this.section.classList.toggle("hide-bg", this.uiProps.hideBg);
         this.section.classList.toggle("fixed-size", this.uiProps.isFixedSize);
         this.section.classList.toggle("show-progression-bar", this.uiProps.showCheevoUnlockRateBar);
-        this.section.classList.toggle("show-overlay", this.uiProps.showPrevOverlay);
+        // this.section.classList.toggle("show-overlay", this.uiProps.showPrevOverlay);
         this.container.style.setProperty("--max-count", this.uiProps.fixedSizeCount);
         this.section.dataset.previewFilter = this.uiProps.lockedPreviewFilter;
         this.section.classList.toggle("contrast-highlight", this.uiProps.contrastHighlight);
         this.section.classList.toggle("show-pins", this.uiProps.showPins);
         this.section.classList.toggle("show-filter-panel", this.uiProps.showFilterPanel);
         this.section.style.setProperty("--crop-offset", `${this.uiProps.cropOffset}px`);
+        this.section.setAttribute("locked-overlay", this.uiProps.lockedOverlay);
     }
     setValues() {
         this.applyPosition();

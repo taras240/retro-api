@@ -230,8 +230,8 @@
 
 .prev {
   --image-offset: 0px;
-  height: var(--icon-size);
-  width: var(--icon-size);
+  height: var(--cheevo-size);
+  width: var(--cheevo-size);
   z-index: 1;
 }
 
@@ -318,11 +318,12 @@
   }
 }
 
+/* 
 .prev-lock-overlay {
   display: none;
-}
+} */
 
-.section.show-overlay .prev-lock-overlay {
+/* .section .prev-lock-overlay {
   display: flex;
   position: absolute;
   bottom: 0;
@@ -352,7 +353,7 @@
   background-color: var(--font-color);
   z-index: 1;
   transition: .2s;
-}
+} */
 
 /* .prev-lock-overlay::after {
   content: "LOCKED";

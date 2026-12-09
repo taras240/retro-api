@@ -18,6 +18,7 @@ import { contextSetsMenu } from "../functions/settings/subsetSettings.js";
 import { cheevoImageUrl } from "../functions/raLinks.js";
 import { fromHtml } from "../functions/html.js";
 import { cheevoAlignTypes } from "../enums/cheevosAlignTypes.js";
+import { lockedOverlayType } from "../enums/cheevoOverlayTypes.js";
 
 const CHEEVO_CLASSNAME = ".cheevo-block";
 
@@ -167,19 +168,30 @@ export class AchievementsBlock extends Widget {
                 label: lang.overlay,
                 elements: [
                     {
-                        type: inputTypes.CHECKBOX,
-                        label: lang.showOverlay,
-                        checked: this.uiProps.showPrevOverlay,
-                        onChange: (event) => this.uiProps.showPrevOverlay = event.currentTarget.checked,
+                        type: inputTypes.SELECTOR,
+                        label: lang.overlay,
+                        elements:
+                            Object.keys(lockedOverlayType).map(type => ({
+                                type: inputTypes.RADIO,
+                                name: "context-locked-overlay",
+                                label: type,
+                                checked: this.uiProps.lockedOverlay === type,
+                                onChange: (event) => this.uiProps.lockedOverlay = type,
+                            }))
+
                     },
-                    ...Object.values(imageFilters).map(filterName => ({
-                        type: inputTypes.RADIO,
-                        name: `${this.sectionID}-preview-filter`,
-                        id: `${this.sectionID}-preview-filter-${filterName}`,
-                        label: filterName,
-                        checked: this.uiProps.lockedPreviewFilter === filterName,
-                        onChange: () => this.uiProps.lockedPreviewFilter = filterName,
-                    })),
+                    {
+                        type: inputTypes.SELECTOR,
+                        label: lang.lockedFilter,
+                        elements: Object.values(imageFilters).map(filterName => ({
+                            type: inputTypes.RADIO,
+                            name: `${this.sectionID}-preview-filter`,
+                            id: `${this.sectionID}-preview-filter-${filterName}`,
+                            label: filterName,
+                            checked: this.uiProps.lockedPreviewFilter === filterName,
+                            onChange: () => this.uiProps.lockedPreviewFilter = filterName,
+                        }))
+                    }
                 ]
             },
             {
@@ -311,7 +323,7 @@ export class AchievementsBlock extends Widget {
         y: "0px",
         width: "350px",
         height: "600px",
-        // overlayType: overlayNames.BORDER,
+        lockedOverlay: lockedOverlayType.trophy,
         stretchAchievements: false,
         isGrouping: false,
         groupBy: CHEEVO_GROUPS.UNLOCK_STATUS,
@@ -354,8 +366,8 @@ export class AchievementsBlock extends Widget {
         autoscroll(value) {
             value ? this.startAutoScroll() : this.stopAutoScroll(true);
         },
-        showPrevOverlay(value) {
-            this.container.querySelectorAll(CHEEVO_CLASSNAME).forEach(el => el.classList.toggle("overlay", value));
+        lockedOverlay(value) {
+            this.section.setAttribute("locked-overlay", value);
         },
         sortName(value) {
             this.applySorting();
@@ -530,6 +542,7 @@ export class AchievementsBlock extends Widget {
         this.section.classList.toggle("hide-bg", !this.uiProps.bgVisibility);
         this.section.classList.toggle("compact", !this.uiProps.showHeader);
         this.section.dataset.previewFilter = this.uiProps.lockedPreviewFilter;
+        this.section.setAttribute("locked-overlay", this.uiProps.lockedOverlay);
         this.section.classList.toggle("borderless", !this.uiProps.showBorders);
         this.section.classList.toggle("horizontal-scroll", this.uiProps.horizontalScroll);
         this.section.style.setProperty("--cheevos-margin", `${this.uiProps.cheevosMargin}px`);
@@ -665,7 +678,7 @@ export class AchievementsBlock extends Widget {
         //------- Achievement-----------
         function setClasses(widget) {
             cheevoElement.classList.toggle("start-load-anim", widget.uiProps.showLoadAnimation);
-            cheevoElement.classList.toggle("overlay", widget.uiProps.showPrevOverlay);
+            cheevoElement.classList.toggle("overlay", true);// widget.uiProps.showPrevOverlay
             cheevoElement.classList.toggle("earned", cheevo.isEarned);
             cheevoElement.classList.toggle("hardcore", cheevo.isEarnedHardcore);
             cheevoElement.classList.toggle("rare", cheevo.trend <= config.RARE_RATE);
