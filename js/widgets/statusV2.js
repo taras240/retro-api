@@ -889,7 +889,7 @@ export class Status extends Widget {
         if (!gameInfoContent) return;
         const updateIcons = () => {
             const gameData = watcher.GAME_DATA;
-            let { ConsoleID, NumAchievements, totalPoints, retroRatio, totalRetropoints } = gameData;
+            let { ConsoleID, NumAchievements, NumDistinctPlayers, totalPoints, retroRatio, totalRetropoints, masteryRate, timeToMaster } = gameData;
             if (gameData.visibleSubsets?.length) {
                 NumAchievements = getCheevosCount(gameData);
                 totalPoints = getPointsCount(gameData);
@@ -905,9 +905,12 @@ export class Status extends Widget {
 
             iconsContainerElement?.replaceChildren(
                 ...fromHtml([
+                    signedIcons.players(NumDistinctPlayers),
                     signedIcons.cheevos(NumAchievements),
-                    signedIcons.gamePoints(totalPoints),
+                    // signedIcons.gamePoints(totalPoints),
+                    signedIcons.rarity(masteryRate + "%", false),
                     signedIcons.gameRatio(retroRatio),
+                    // (timeToMaster && signedIcons.time(formatDuration(timeToMaster))) || "",
                 ])
             )
         }

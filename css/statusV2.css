@@ -319,6 +319,7 @@
     height: 100%;
     aspect-ratio: 1;
     border: 1px solid var(--glow-color);
+    box-shadow: 0 0 3px var(--glow-color);
 }
 
 .rp__game-info {
@@ -375,9 +376,15 @@
 
 .rp__game-icons {
     column-gap: 0.5em;
-    max-width: 75%;
+    /* max-width: 75%; */
     font-size: 1.05em;
     flex-wrap: nowrap;
+}
+
+@container rp-widget (max-width: 28em) {
+    .rp__game-icons>*:nth-child(n+4) {
+        display: none;
+    }
 }
 
 .rp__game-time {
