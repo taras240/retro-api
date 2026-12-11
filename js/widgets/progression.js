@@ -65,7 +65,7 @@ export class Progression extends Widget {
 
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.addWidgetIcon();
         this.initializeElements();
         this.setElementsValues();
@@ -74,7 +74,6 @@ export class Progression extends Widget {
         this.generateProgression();
     }
     initializeElements() {
-        this.section = document.querySelector("#progression_section");
         this.sectionID = this.section.id;
         this.header = this.section.querySelector(".header-container");
         this.resizer = this.section.querySelector("#progression-resizer")
@@ -107,6 +106,7 @@ export class Progression extends Widget {
         }
         const widget = this.generateWidgetElement(widgetData);
         ui.app.appendChild(widget);
+        return widget;
     }
     generateProgression() {
         const listContainer = this.section.querySelector(".progression__list");

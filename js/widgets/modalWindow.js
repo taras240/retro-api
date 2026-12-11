@@ -59,10 +59,17 @@ export class ModalWindow extends Widget {
             }
         });
     }
-    switchVisibility() {
-        this.section.classList.remove("disposed", "hidden");
+    switchVisibility(visible = true) {
+        if (visible) {
+            this.open();
+        } else {
+            this.close();
+        }
+    }
+    open() {
+        super.open();
     }
     close() {
-        this.section?.remove();
+        super.close();
     }
 }

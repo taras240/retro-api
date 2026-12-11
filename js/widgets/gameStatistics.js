@@ -12,7 +12,7 @@ export class GameStatistics extends Widget {
 
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
 
         this.addWidgetIcon();
         this.initializeElements();
@@ -22,7 +22,6 @@ export class GameStatistics extends Widget {
         this.generateWidgetContent();
     }
     initializeElements() {
-        this.section = document.getElementById("game-statistics");
         this.content = this.section.querySelector(".content-container");
     }
     setElementsVisibility() {
@@ -33,12 +32,13 @@ export class GameStatistics extends Widget {
     generateWidget() {
         const widget = this.generateWidgetElement({ classList: ["game-statistics__section", "section"], id: "game-statistics", title: "**Game Stats**" });
         ui.app.appendChild(widget);
+        return widget;
     }
     generateWidgetContent() {
         this.content.innerHTML = `
         Some Content`;
     }
     close() {
-        this.VISIBLE = false;
+        super.close();
     }
 }

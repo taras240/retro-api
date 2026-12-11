@@ -354,16 +354,15 @@ export class Constructor extends Widget {
         this.openConfig();
     }
     close() {
-        this.section?.remove();
-        this.VISIBLE = false;
+        super.close();
     }
-    switchVisibility() {
-        this.uiProps.hidden = this.VISIBLE;
-        if (this.VISIBLE) {
+    switchVisibility(visible = !this.VISIBLE) {
+        if (visible) {
+            this.uiProps.hidden = false;
             this.openConfig();
         }
         else {
-            this.section?.remove();
+            this.close();
         }
 
     }

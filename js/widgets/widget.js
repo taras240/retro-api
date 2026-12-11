@@ -69,8 +69,7 @@ export class Widget {
         return hidden == null ? false : !hidden;
     }
     set VISIBLE(value) {
-        this.switchVisibility();
-        this.widgetIcon.element && (this.widgetIcon.element.checked = this.VISIBLE);
+        this.switchVisibility(Boolean(value));
     }
 
     constructor() {
@@ -232,9 +231,20 @@ export class Widget {
         return widget;
     }
     open() {
+        if (!this.section) return;
+        this.uiProps.hidden = false;
+        this._attachSection();
+        if (this.widgetIcon?.element) {
+            this.widgetIcon.element.checked = true;
+        }
     }
     close() {
-        this.VISIBLE = false;
+        if (!this.section) return;
+        this.uiProps.hidden = true;
+        this._detachSection();
+        if (this.widgetIcon?.element) {
+            this.widgetIcon.element.checked = false;
+        }
     }
     applyPosition() {
         const { x, y, width, height, hidden } = this.uiProps;
@@ -242,9 +252,6 @@ export class Widget {
             if (this.widgetIcon?.element) {
                 this.widgetIcon.element.checked = this.VISIBLE;
             }
-        }
-        const hideWidget = () => {
-            this.section.classList.add("hidden", "disposed");
         }
         // Getting positions and dimensions from config.ui
         const { clientWidth, clientHeight } = ui.app;
@@ -256,26 +263,38 @@ export class Widget {
         width && (this.section.style.width = width);
         height && (this.section.style.height = height);
 
-        const isHidden = hidden ?? true;
-        isHidden && hideWidget();
-
-
-
-        !this.VISIBLE && hideWidget();
+        if (hidden ?? true) {
+            this._detachSection();
+        } else {
+            this._attachSection();
+        }
 
         setSidePanelIconValues();
     }
-    switchVisibility() {
-        if (this.section.classList.contains("hidden")) {
-            //set visible
-            this.section.classList.remove("disposed", "hidden");
-            this.uiProps.hidden = false;
+    switchVisibility(visible = !this.VISIBLE) {
+        if (visible) {
+            this.open();
         }
         else {
-            //set hidden
-            this.section.classList.add("hidden", "disposed");
-            this.uiProps.hidden = true;
+            this.close();
         }
+    }
+    _attachSection() {
+        const parent = this._sectionParent ?? this.section.parentNode;
+        if (!parent || this.section.isConnected) return;
+        const nextSibling = this._sectionFollowingSiblings?.find(node => node.parentNode === parent);
+        if (nextSibling) {
+            parent.insertBefore(this.section, nextSibling);
+        } else {
+            parent.append(this.section);
+        }
+    }
+    _detachSection() {
+        if (!this.section?.parentNode) return;
+        this._sectionParent = this.section.parentNode;
+        const siblings = Array.from(this._sectionParent.childNodes);
+        this._sectionFollowingSiblings = siblings.slice(siblings.indexOf(this.section) + 1);
+        this.section.remove();
     }
     toggleLoader({ show = true, message = "Loading" }) {
         this.section.querySelector(`.section-loader`)?.remove();

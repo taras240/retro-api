@@ -12,7 +12,7 @@ export class ConsoleWidget extends Widget {
 
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.addWidgetIcon();
         this.initializeElements();
         this.addEvents();
@@ -36,10 +36,10 @@ export class ConsoleWidget extends Widget {
             </section>
         `);
         ui.app.append(widget);
+        return widget;
     }
 
     initializeElements() {
-        this.section = document.querySelector("#console_section");
         this.sectionID = this.section.id;
         this.output = this.section.querySelector(".console__output");
     }

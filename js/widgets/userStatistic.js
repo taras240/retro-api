@@ -226,7 +226,7 @@ export class UserStatistic extends Widget {
     userSummary;
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.addWidgetIcon();
         this.initializeElements();
         this.setElementsValues();
@@ -252,9 +252,9 @@ export class UserStatistic extends Widget {
 
         const widget = this.generateWidgetElement(widgetData);
         ui.app.appendChild(widget);
+        return widget;
     }
     initializeElements() {
-        this.section = document.querySelector("#stats_section");
         this.sectionID = this.section.id;
         this.header = this.section.querySelector(".header-container");
         this.container = this.section.querySelector(".stats-container");

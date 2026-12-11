@@ -136,7 +136,7 @@ export class GameCard extends Widget {
 
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.addWidgetIcon();
         this.initializeElements();
         this.addEvents();
@@ -179,14 +179,13 @@ export class GameCard extends Widget {
         widget.querySelector(".content-container").replaceChildren(...content);
 
         ui.app.appendChild(widget);
-
+        return widget;
     }
     initializeElements() {
-        this.section = document.querySelector(".game-card_section");
         this.sectionID = this.section.id;
-        this.header = document.querySelector("#game-card-header");
-        this.descriptions = document.querySelector(".game-card__description");
-        this.preview = document.querySelector("#game-card-image");
+        this.header = this.section.querySelector("#game-card-header");
+        this.descriptions = this.section.querySelector(".game-card__description");
+        this.preview = this.section.querySelector("#game-card-image");
         this.iconsContainer = this.section.querySelector(".game-card__icons-container");
         this.badgesContainer = this.section.querySelector(".game-card__genres-container");
         this.progressCountContainer = this.section.querySelector(".game-card__progress-count");

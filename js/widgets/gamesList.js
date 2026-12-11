@@ -22,7 +22,7 @@ export class GameList extends Widget {
     }
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.initializeElements();
         this.addWidgetIcon();
 
@@ -31,7 +31,6 @@ export class GameList extends Widget {
         this.applyPosition();
     }
     initializeElements() {
-        this.section = document.getElementById("game-list");
         this.content = this.section.querySelector(".widget-content__container");
     }
     onGameChange() {
@@ -56,6 +55,7 @@ export class GameList extends Widget {
         };
         const widget = this.generateWidgetElement(widgetData);
         ui.app.appendChild(widget);
+        return widget;
     }
     generateWidgetContent() {
         this.content.innerHTML = ``;

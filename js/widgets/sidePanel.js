@@ -6,13 +6,12 @@ export class SidePanel {
         return !this.section.classList.contains("hidden");
     }
     constructor() {
-        this.generatePanel();
+        this.section = this.generatePanel();
         this.initializeElements();
         this.addEvents();
         this.setValues();
     }
     initializeElements() {
-        this.section = document.querySelector("#side_panel");
         this.header = this.section.querySelector("#buttons-header_container");
         this.settings = this.section.querySelector("#open-settings-button");
         this.achievements = this.section.querySelector("#open-achivs-button");
@@ -31,7 +30,7 @@ export class SidePanel {
     }
     addEvents() {
         // Отримуємо посилання на панель
-        this.sidePanel = document.querySelector("#side_panel");
+        this.sidePanel = this.section;
         setTimeout(() => this.section.classList.remove("expanded"), 2000);
         // Додаємо подію для відслідковування руху миші touchmove 
         document.addEventListener("touchstart", (e) => this.touchVisibilityHandler(e));
@@ -115,5 +114,6 @@ export class SidePanel {
         `);
         sidePanel.append(logginButton, widgetsContainer, tools);
         ui.app.append(sidePanel);
+        return sidePanel;
     }
 }

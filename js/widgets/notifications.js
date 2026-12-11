@@ -93,7 +93,7 @@ export class Activity extends Widget {
 
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.addWidgetIcon();
         this.initializeElements();
         this.addEvents();
@@ -108,7 +108,6 @@ export class Activity extends Widget {
     }
 
     initializeElements() {
-        this.section = document.querySelector("#notification_section");
         this.sectionID = this.section.id;
         this.container = this.section.querySelector(".notification-container");
         this.resizer = this.section.querySelector(".resizer");
@@ -125,6 +124,7 @@ export class Activity extends Widget {
 
         const widget = this.generateWidgetElement(widgetData);
         ui.app.appendChild(widget);
+        return widget;
     }
     addEvents() {
         super.addEvents();

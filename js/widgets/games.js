@@ -571,7 +571,7 @@ export class Games extends Widget {
 
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.addWidgetIcon();
         this.initializeElements();
 
@@ -615,9 +615,9 @@ export class Games extends Widget {
         const contentContainer = widget.querySelector(".games_container");
         contentContainer.append(playlistsContainer, gameListWrapper, this.sideMenuElement());
         widget.insertBefore(controlsElement, contentContainer);
+        return widget;
     }
     initializeElements() {
-        this.section = document.querySelector("#games_section");
         this.sectionID = this.section.id;
         this.header = this.section.querySelector(".header-container");
         this.container = this.section.querySelector(".games_container");

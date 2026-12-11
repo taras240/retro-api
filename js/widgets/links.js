@@ -46,7 +46,7 @@ export class Links extends Widget {
     ]
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.initializeElements();
         this.addWidgetIcon();
 
@@ -66,9 +66,9 @@ export class Links extends Widget {
 
         const widget = this.generateWidgetElement(widgetData);
         ui.app.appendChild(widget);
+        return widget;
     }
     initializeElements() {
-        this.section = document.querySelector("#links_section");
         this.sectionID = this.section.id;
     }
     addEvents() {

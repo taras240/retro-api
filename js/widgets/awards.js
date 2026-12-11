@@ -12,7 +12,7 @@ export class Awards extends Widget {
 
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.addWidgetIcon();
         this.initializeElements();
         this.addEvents();
@@ -31,9 +31,9 @@ export class Awards extends Widget {
 
         const widget = this.generateWidgetElement(widgetData);
         ui.app.appendChild(widget);
+        return widget;
     }
     initializeElements() {
-        this.section = document.querySelector(".awards_section");
         this.container = this.section.querySelector(".awards-content_container");
     }
     addEvents() {

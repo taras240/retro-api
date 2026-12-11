@@ -24,18 +24,8 @@
     font-size: var(--font-size);
 }
 
-.section.disposed {
-    display: none !important
-}
-
 .section.dragable {
     z-index: 101;
-}
-
-.section.hidden {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
 }
 
 .section:hover,

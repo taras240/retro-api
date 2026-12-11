@@ -62,7 +62,7 @@ export class Note extends Widget {
 
     constructor() {
         super();
-        this.generateWidget();
+        this.section = this.generateWidget();
         this.addWidgetIcon();
         this.initializeElements();
         this.generateTabs();
@@ -96,9 +96,9 @@ export class Note extends Widget {
             </section>
         `);
         ui.app.append(widget);
+        return widget;
     }
     initializeElements() {
-        this.section = document.querySelector("#note_section");
         this.sectionID = this.section.id;
         this.header = this.section.querySelector(".header-container");
         this.resizer = this.section.querySelector("#note-resizer");
