@@ -34,6 +34,7 @@ export class Awards extends Widget {
         return widget;
     }
     initializeElements() {
+        this.sectionID = this.section.id;
         this.container = this.section.querySelector(".awards-content_container");
     }
     addEvents() {
