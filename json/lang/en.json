@@ -425,5 +425,6 @@
     "fitCheevosSize": "Auto-fit size",
     "fitCheevosSizeHint": "Increases achievement size so they fill the container's full width/height.",
     "alignType": "Align type",
-    "lockedFilter": "Locked Filter"
+    "lockedFilter": "Locked Filter",
+    "focusBadgeText": "Focus"
 }

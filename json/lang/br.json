@@ -1,8 +1,8 @@
 {
     "noProgressionMsg": "Progressão não disponível",
-    "gameBeatenMsg": "Você beat o jogo",
-    "gameMasteredMsg": "Você mastered o jogo",
-    "gameCompletedMsg": "Você completed o jogo",
+    "gameBeatenMsg": "Jogo concluído",
+    "gameMasteredMsg": "Jogo dominado",
+    "gameCompletedMsg": "Jogo dominado (casual)",
     "unlockProgressMsg": "{{rate}} {{progressTypeName}} desbloqueadas",
     "cheevosProgress": "conquistas",
     "pointsProgress": "pontos",
@@ -414,5 +414,6 @@
     "translateCheevos": "Traduzir conquistas",
     "translateCheevosHint": "Usar o modelo de tradução integrado do navegador para traduzir conquistas (somente Chrome)",
     "unlockTime": "Tempo de desbloqueio",
-    "update": "Atualizar"
+    "update": "Atualizar",
+    "focusBadgeText": "Objetivo"
 }

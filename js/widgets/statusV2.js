@@ -708,7 +708,7 @@ export class Status extends Widget {
         if (focusCheevo) {
             titleElements.forEach(el => el.replaceChildren(
                 ...fromHtml([
-                    badgeElements.gold("focus"),
+                    badgeElements.gold(lang.focusBadgeText),
                     `<span> ${focusCheevo.titleTr || focusCheevo.Title}</span>`
                 ])
             ));
@@ -720,7 +720,7 @@ export class Status extends Widget {
         else {
             titleElements.forEach(el => el.replaceChildren(
                 ...fromHtml([
-                    badgeElements.gold("focus"),
+                    badgeElements.gold(lang.focusBadgeText),
                     `<span> ${lang.noCheevoToShow}</span>`
                 ])
             ));
