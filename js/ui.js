@@ -27,6 +27,8 @@ import { fromHtml } from "./functions/html.js";
 import { EventAchievements } from "./widgets/events.js";
 import { raapi } from "./api/index.js";
 import { Alerts } from "./widgets/alerts.js";
+import { ICON_STYLES } from "./enums/iconStyles.js";
+import { icons, svgIcons } from "./components/icons.js";
 
 
 export class UI {
@@ -63,6 +65,9 @@ export class UI {
     await this.dbCache.initialize();
     window.db = this.dbCache;
     await this.loadLang();
+
+    // Встановлення типу іконок
+    window.iconSet = configData.iconStyle === ICON_STYLES.emojiIcons ? icons : svgIcons;
 
     // Ініціалізація елементів
     this.initializeElements();

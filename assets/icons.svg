@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="flag" viewBox="0 -2 20 22">
+        <path
+            d="M5 13h11.5a.5.5 0 0 0 .42-.78L14.1 8l2.82-4.22A.5.5 0 0 0 16.5 3h-12a.5.5 0 0 0-.5.5v14a.5.5 0 0 0 1 0z"
+            fill="currentColor"></path>
+    </symbol>
     <symbol id="time" viewBox="0 0 20 20">
         <!-- <circle cx="12" cy="12" r="9" />
         <path d="M12 7v5l3 2" /> -->

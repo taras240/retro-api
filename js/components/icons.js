@@ -7,41 +7,41 @@ const signedIconTemplate = ({ icon, label = "", hint = "", classList = [] }) => 
     return `<p class="signed-icon ${classList.join(" ")}" data-title="${hint}">${icon}${label}</p>`
 }
 export const signedIcons = {
-    cheevos: (count) => signedIconTemplate({ icon: getIconSet().cheevos, label: count, hint: lang.cheevosCount }),
+    cheevos: (count) => signedIconTemplate({ icon: iconSet.cheevos, label: count, hint: lang.cheevosCount }),
     points: (points) => {
         const rarity = points >= 50 ? "rare" : points >= 25 ? "uncommon" : "ordinary";
         return signedIconTemplate({
-            icon: getIconSet().points,
+            icon: iconSet.points,
             label: points,
             hint: lang.points,
             classList: ["points", rarity]
         })
     },
     gamePoints: (points) => signedIconTemplate({
-        icon: getIconSet().points,
+        icon: iconSet.points,
         label: points,
         hint: lang.points,
     }),
-    retropoints: (retropoints) => signedIconTemplate({ icon: getIconSet().retropoints, label: retropoints, hint: lang.retropoints }),
+    retropoints: (retropoints) => signedIconTemplate({ icon: iconSet.retropoints, label: retropoints, hint: lang.retropoints }),
     rarity: (rateEarned, isColored = true) => {
         const unlockRate = parseFloat(rateEarned) || 0;
         const rarity = unlockRate <= config.RARE_RATE ? "rare" : unlockRate <= config.UNCOMMON_RATE ? "uncommon" : unlockRate <= 15 ? "common" : "ordinary"
         return signedIconTemplate({
-            icon: getIconSet()[`rarity-${rarity}`] ?? getIconSet().rarity,
+            icon: iconSet[`rarity-${rarity}`] ?? iconSet.rarity,
             label: rateEarned,
             hint: lang.unlockRate,
             classList: [isColored ? rarity : ""]
         })
     },
     gameRatio: (retroRatio) => signedIconTemplate({
-        icon: getIconSet().retroRatio,
+        icon: iconSet.retroRatio,
         label: retroRatio,
         hint: lang.trueRatio,
     }),
     retroRatio: (retroRatio) => {
         const rarity = retroRatio >= 6 ? "rare" : "ordinary";
         return signedIconTemplate({
-            icon: getIconSet().retroRatio,
+            icon: iconSet.retroRatio,
             classList: [rarity, "true-ratio"],
             label: retroRatio,
             hint: lang.trueRatio
@@ -49,9 +49,9 @@ export const signedIcons = {
     },
     level: (level) => signedIconTemplate({ icon: icons.level, label: level, hint: lang.level }),
 
-    date: (date) => signedIconTemplate({ icon: getIconSet().date, label: date, hint: lang.date }),
-    time: (time) => time ? signedIconTemplate({ icon: getIconSet().time, label: time, hint: lang.time }) : "",
-    platform: (platformID) => signedIconTemplate({ icon: icons.platform(platformID), label: RA_PLATFORM_CODES[platformID].Name, hint: platformID }),
+    date: (date) => signedIconTemplate({ icon: iconSet.date, label: date, hint: lang.date }),
+    time: (time) => time ? signedIconTemplate({ icon: iconSet.time, label: time, hint: lang.time }) : "",
+    platform: (platformID) => signedIconTemplate({ icon: icons.platform(platformID), label: RA_PLATFORM_CODES[platformID].Name, hint: lang.platform }),
 
     difficulty: (difficulty) => `<p class="description-icon difficult-icon difficult-badge__${difficulty}" data-title="${lang.difficulty} [${difficulty}]"/>`,
     award: (award) => `<p  class="signed-icon award-type" data-title="${award}">
@@ -62,7 +62,7 @@ export const signedIcons = {
         if (typeof label === "number") {
             label = formatViews(label);
         }
-        return signedIconTemplate({ icon: getIconSet().players, label })
+        return signedIconTemplate({ icon: iconSet.players, label, hint: lang.playersTotal })
     }
 }
 function formatViews(n) {
@@ -82,8 +82,8 @@ const svgIcon = (iconID) => `
         <use href="./assets/icons.svg#${iconID}"></use>
     </svg>
 `;
-const svgIcons = {
-    flag: '<i class="description-icon map-icon"/>',
+export const svgIcons = {
+    flag: svgIcon("flag"),// '<i class="description-icon map-icon"/>',
     // level: unicodeIcon("🚩"),
     points: svgIcon("points"),
     retropoints: svgIcon("retropoints"),
@@ -101,9 +101,9 @@ const svgIcons = {
     // progressionAward: unicodeIcon("🎖️"),
     time: svgIcon("time"),
 }
-const getIconSet = () => configData.iconStyle === ICON_STYLES.emojiIcons ? icons : svgIcons;
+
 export const icons = {
-    flag: '<i class="description-icon map-icon"/>',
+    flag: svgIcon("flag"),// '<i class="description-icon map-icon"/>',
     time: unicodeIcon("⏰"),
     level: unicodeIcon("🚩"),
     points: unicodeIcon("💰"),
