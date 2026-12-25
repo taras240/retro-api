@@ -194,12 +194,16 @@ const addEvents = (element, props) => {
             onChange(event);
         });
     }
-    if (type === inputTypes.SELECTOR) {
-        element.addEventListener("click", event => ui.showContextmenu({
-            event, menuItems: elements
-        }))
+    else if (type === inputTypes.SELECTOR) {
+        element.addEventListener("click", event => {
+            event => event.stopPropagation();
+            ui.showContextmenu({
+                event, menuItems: elements
+            })
+        }
+        )
     }
-    if (type === inputTypes.STEPPER) {
+    else if (type === inputTypes.STEPPER) {
         const updateValue = (value) => {
             value = Math.round(value * 100) / 100;
             container.dataset.value = value;
@@ -214,13 +218,18 @@ const addEvents = (element, props) => {
         let curValue = +container.dataset.value;
 
         encreaseButton.addEventListener("click", () => {
+            event => event.stopPropagation();
             curValue += step;
             updateValue(curValue);
         })
         decreaseButton.addEventListener("click", () => {
+            event => event.stopPropagation();
             curValue -= step;
             updateValue(curValue);
         })
+    }
+    else if (type === inputTypes.CONTAINER) {
+
     }
     else {
         const input = element?.querySelector("input");
@@ -259,7 +268,6 @@ const addEvents = (element, props) => {
             button?.addEventListener('click', onClick);
         }
     }
-    element?.addEventListener("click", event => event.stopPropagation())
 }
 const inputHtml = (inputData) => {
     switch (inputData.type) {

@@ -42,7 +42,6 @@ export class UI {
   constructor() {
     this.toggleLoading(false);
     this.initUI();
-    window.getUnlocks = raapi.getUserAchievementsByDateRange;
   }
   async loadLang() {
     const defLangResp = await fetch(langPackUrl(local.en));
