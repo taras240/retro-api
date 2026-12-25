@@ -70,11 +70,10 @@ export class UI {
 
     this.addEvents();
     this.updateColors();
-    configData.bgVisibility = configData.bgVisibility;
+    this.toggleBgAnimation(configData.bgVisibility);
 
     if (config.identConfirmed) {
       watcher.init();
-      // watcher.autostart();
     }
     else {
       this.showLogin();
@@ -180,11 +179,13 @@ export class UI {
     })
   }
   toggleBgAnimation(value) {
+    console.log(configData.bgVisibility);
     this.bgAnimation && this.bgAnimation.stop()
     if (!this.animContainer) {
-      this.animContainer = document.createElement("div");
-      this.animContainer.id = "background-animation";
-      document.body.appendChild(this.animContainer);
+      this.animContainer = fromHtml(`
+        <#background-animation/>
+      `);
+      this.app.appendChild(this.animContainer);
     }
     if (value) {
       this.bgAnimation = initBgAnimation(this.animContainer, configData.bgAnimType);
@@ -312,7 +313,7 @@ export class UI {
   }
 }
 const apiErrorElement = (message) => fromHtml(`
-    <div id="api-error-message" class="error-message">
+    <.error-message#api-error-message>
       ${message}
-    </div>
+    </>
 `)
