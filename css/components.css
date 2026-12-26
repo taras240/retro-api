@@ -916,6 +916,10 @@ input:checked+.checkbox-input:not(.checkbox-icon-input)::before {
     opacity: 0.05;
 }
 
+.cheevo-popup__header>* {
+    z-index: 2;
+}
+
 .cheevo-popup .icons {
     position: relative;
     display: flex;
