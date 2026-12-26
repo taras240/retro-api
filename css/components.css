@@ -847,8 +847,8 @@ input:checked+.checkbox-input:not(.checkbox-icon-input)::before {
 }
 
 .cheevo-popup {
-    --header-font-color: var(--font-color);
     --header-bg-color: var(--accent-color);
+    --header-font-color: contrast-color(var(--header-bg-color));
     --header-mask: url(../assets/img/gplay.png);
     position: absolute;
     max-width: 25em;
@@ -872,41 +872,49 @@ input:checked+.checkbox-input:not(.checkbox-icon-input)::before {
     position: relative;
     width: 100%;
     height: fit-content;
-    background: var(--main-color);
+    background: var(--header-bg-color);
     padding: 0.5em 1em 0;
-    color: var(--header-font-color);
+    color: var(--font-color);
 }
 
 .cheevo-popup.hardcore {
-    --header-font-color: black;
     --header-bg-color: var(--gold-color);
-    --header-mask: linear-gradient(#000 0 0), url(../assets/img/gplay.png);
+    --header-font-color: contrast-color(var(--header-bg-color));
+    /* --header-mask: linear-gradient(#000 0 0), url(../assets/img/gplay.png); */
 }
 
 .cheevo-popup.softcore {
     --header-font-color: black;
     --header-bg-color: var(--silver-color);
-    --header-mask: linear-gradient(#000 0 0), url(../assets/img/gplay.png);
+    /* --header-mask: linear-gradient(#000 0 0), url(../assets/img/gplay.png); */
 }
 
-.cheevo-popup__header::before {
+.cheevo-popup__header::after {
     content: '';
     position: absolute;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
-    background: var(--header-bg-color);
     box-shadow: 0 0 5px 0px var(--accent-color);
-    z-index: 0;
+    z-index: 1;
     transform: rotateZ(180deg);
-    mask-image: var(--header-mask);
-    mask-composite: exclude;
-    mask-repeat: repeat;
-    mask-mode: alpha;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.8;
+    mix-blend-mode: multiply;
 }
 
-
+.cheevo-popup__header::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    left: -10%;
+    width: 60%;
+    height: 60%;
+    filter: blur(20px);
+    background: white;
+    opacity: 0.05;
+}
 
 .cheevo-popup .icons {
     position: relative;
@@ -938,16 +946,16 @@ input:checked+.checkbox-input:not(.checkbox-icon-input)::before {
 }
 
 .cheevo-popup__icons {
+    --selection-color: var(--header-bg-color);
     display: flex;
     row-gap: 0.25em;
     column-gap: 0.5em;
 }
 
 .cheevo-popup__description {
-    background-color: var(--selection-color);
+    background-color: var(--header-bg-color);
     border-radius: var(--border-radius);
     padding: 0.1em 0.5em;
-    color: var(--header-font-color);
 }
 
 .cheevo-popup__props {
