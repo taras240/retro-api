@@ -256,7 +256,7 @@ export function smb3UnlockAnimation() {
                 coin.style.top = boxSizes.top - boxSizes.height / 2 + "px";
                 coin.style.left = boxSizes.left + "px";
                 await delay(3000);
-                // coin?.remove();
+                coin?.remove();
 
             }
             cheevoBox.classList.add("mario-dumb");
