@@ -47,7 +47,6 @@ export function scrollElementIntoView({ container, element, scrollByX = true, sc
         }
 
         safetyTimer = setTimeout(finish, 2000);
-        console.log(element);
         container.scrollTo({
             top: targetTop,
             left: targetLeft,

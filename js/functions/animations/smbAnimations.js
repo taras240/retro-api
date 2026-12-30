@@ -247,16 +247,16 @@ export function smb3UnlockAnimation() {
                 coin.classList.add("coin__container");
                 coin.style.setProperty("--cheevo-size", `${boxSizes.height}px`)
 
-                const coins = cheevoBox.dataset.TrueRatio;
+                const coins = cheevoBox.dataset.Points;
                 coin.innerHTML = `
-                    <div class='coins__points'>${icons.retropoints}${coins}</div>
+                    <div class='coins__points'>${icons.points}${coins}</div>
                     <div class='coins__coin'></div>
                 `;
                 document.body.appendChild(coin);
                 coin.style.top = boxSizes.top - boxSizes.height / 2 + "px";
                 coin.style.left = boxSizes.left + "px";
                 await delay(3000);
-                coin?.remove();
+                // coin?.remove();
 
             }
             cheevoBox.classList.add("mario-dumb");

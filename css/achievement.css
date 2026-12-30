@@ -348,12 +348,14 @@
 
 .coins__points {
   position: absolute;
+  display: flex;
+  align-items: center;
   top: 0%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: calc(var(--cheevo-size) / 3);
   background-color: black;
-  border-radius: 5px;
+  border-radius: 3px;
   padding: 0 0.25em 0.25em 0;
   color: goldenrod;
 
