@@ -908,8 +908,8 @@ export class Status extends Widget {
                     signedIcons.players(NumDistinctPlayers),
                     signedIcons.cheevos(NumAchievements),
                     // signedIcons.gamePoints(totalPoints),
-                    signedIcons.rarity(masteryRate + "%", false),
-                    // signedIcons.gameRatio(retroRatio),
+                    // signedIcons.rarity(masteryRate + "%", false),
+                    signedIcons.gameRatio(retroRatio),
                     // (timeToMaster && signedIcons.time(formatDuration(timeToMaster))) || "",
                 ])
             )
