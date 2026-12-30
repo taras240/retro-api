@@ -13,11 +13,13 @@ export const alertHtml = ({ imageUrl, title, titleUrl, meta, icons = [], badge =
         [GAME_AWARD_TYPES.COMPLETED]: { title: "completed", color: "yellow" },
     }
 
+    const alertBadge = alertBadges[alertType] ?? { title: "", color: "var(--accent-color)" };
+
     return `
-            <div class="media-item">
-                <div class="media-item__award" style="--alert-color:${alertBadges[alertType].color}">
-                    <p class="media-item__award-name" >
-                            ${alertBadges[alertType]?.title ?? ""}
+            <div class="media-item" data-alert-type="${alertType}" style="--alert-color:${alertBadge.color}">
+                <div class="media-item__award">
+                    <p class="media-item__award-name">
+                        ${alertBadge.title}
                     </p>
                 </div>
                 <div class="media-item__preview">

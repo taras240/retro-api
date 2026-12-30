@@ -143,6 +143,7 @@
 }
 
 .media-item {
+    --alert-color: green;
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
@@ -191,7 +192,6 @@
 .media-item__award {
     --height: 8em;
     position: absolute;
-    --alert-color: green;
     right: calc(0px - var(--height) / 2);
     width: var(--height);
     text-transform: uppercase;
@@ -210,4 +210,198 @@
 
 .media-item__stats {
     font-size: 0.9em;
+}
+
+/* ======== Activity Widget Style Variants ======== */
+
+.notification_section[data-style="compact"] .notification-game,
+.notification_section[data-style="compact"] .notification-achiv {
+    padding: 0;
+}
+
+.notification_section[data-style="compact"] .media-item {
+    position: relative;
+    padding: 0.35em 0.5em 0.35em 0.65em;
+    border-left: 1px solid var(--alert-color, var(--accent-color));
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--alert-color, var(--accent-color)) 8%, var(--main-color));
+    max-height: none;
+    gap: 0.5em;
+}
+
+.notification_section[data-style="compact"] .media-item__preview {
+    height: 3.6em;
+}
+
+.notification_section[data-style="compact"] .media-item__content {
+    justify-content: center;
+    gap: 0.15em;
+    padding-right: 0;
+}
+
+.notification_section[data-style="compact"] .media-item__title {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    max-width: calc(100% - 5.5em);
+}
+
+.notification_section[data-style="compact"] .media-item__meta {
+    -webkit-line-clamp: 1;
+    font-size: 0.88em;
+}
+
+.notification_section[data-style="compact"] .media-item__stats {
+    font-size: 0.82em;
+}
+
+.notification_section[data-style="compact"] .media-item__award {
+    --height: auto;
+    top: 0.35em;
+    right: 0.4em;
+    width: auto;
+    padding: 0.1em 0.45em;
+    border-radius: 999px;
+    transform: none;
+    background: color-mix(in srgb, var(--alert-color, var(--accent-color)) 20%, rgba(0, 0, 0, 0.75));
+    border: 1px solid color-mix(in srgb, var(--alert-color, var(--accent-color)) 65%, transparent);
+    box-shadow: none;
+}
+
+.notification_section[data-style="compact"] .media-item__award-name {
+    font-size: 0.68em;
+    letter-spacing: 0.04em;
+}
+
+.notification_section[data-style="banner"] .notification-game,
+.notification_section[data-style="banner"] .notification-achiv {
+    padding: 0;
+}
+
+.notification_section[data-style="banner"] .media-item {
+    position: relative;
+    padding: 1.55em 0.5em 0.45em;
+    max-height: none;
+    border: 1px solid color-mix(in srgb, var(--alert-color, var(--accent-color)) 35%, transparent);
+    border-radius: 5px;
+    overflow: hidden;
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--alert-color, var(--accent-color)) 16%, var(--main-color)) 0%,
+            var(--main-color) 100%);
+}
+
+.notification_section[data-style="banner"] .media-item__award {
+    --height: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 0.12em 0.6em;
+    transform: none;
+    text-align: left;
+    background: color-mix(in srgb, var(--alert-color, var(--accent-color)) 28%, rgba(0, 0, 0, 0.8));
+    border-bottom: 1px solid color-mix(in srgb, var(--alert-color, var(--accent-color)) 55%, transparent);
+    box-shadow: none;
+}
+
+.notification_section[data-style="banner"] .media-item__award-name {
+    font-size: 0.72em;
+    letter-spacing: 0.08em;
+}
+
+.notification_section[data-style="banner"] .media-item__preview {
+    height: 4.2em;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--alert-color, var(--accent-color)) 45%, transparent);
+}
+
+.notification_section[data-style="glow"] .notification-game,
+.notification_section[data-style="glow"] .notification-achiv {
+    padding: 0;
+}
+
+.notification_section[data-style="glow"] .media-item {
+    position: relative;
+    padding: 0.45em 0.55em;
+    max-height: none;
+    border: 1px solid color-mix(in srgb, var(--alert-color, var(--accent-color)) 50%, transparent);
+    border-radius: 5px;
+    box-shadow:
+        0 0 12px -4px color-mix(in srgb, var(--alert-color, var(--accent-color)) 65%, transparent),
+        inset 0 0 18px -10px color-mix(in srgb, var(--alert-color, var(--accent-color)) 50%, transparent);
+    background: radial-gradient(circle at 12% 50%,
+            color-mix(in srgb, var(--alert-color, var(--accent-color)) 24%, transparent),
+            transparent 60%),
+        var(--main-color);
+}
+
+.notification_section[data-style="glow"] .media-item__preview {
+    height: 4.5em;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--alert-color, var(--accent-color)) 70%, transparent);
+    box-shadow: 0 0 10px -2px color-mix(in srgb, var(--alert-color, var(--accent-color)) 70%, transparent);
+}
+
+.notification_section[data-style="glow"] .media-item__content {
+    padding-right: 0;
+    justify-content: space-between;
+}
+
+.notification_section[data-style="glow"] .media-item__title {
+    max-width: calc(100% - 5.5em);
+}
+
+.notification_section[data-style="glow"] .media-item__award {
+    --height: auto;
+    top: 0.4em;
+    right: 0.45em;
+    width: auto;
+    padding: 0.12em 0.5em;
+    border-radius: 4px;
+    transform: none;
+    background: color-mix(in srgb, var(--alert-color, var(--accent-color)) 22%, rgba(0, 0, 0, 0.8));
+    border: 1px solid color-mix(in srgb, var(--alert-color, var(--accent-color)) 75%, transparent);
+    box-shadow: 0 0 8px -2px color-mix(in srgb, var(--alert-color, var(--accent-color)) 75%, transparent);
+}
+
+.notification_section[data-style="glow"] .media-item__award-name {
+    font-size: 0.68em;
+    letter-spacing: 0.05em;
+}
+
+/* Type-specific refinements across non-default styles */
+.notification_section .media-item[data-alert-type="cheevo"] {
+    --alert-color: var(--gold-color, gold);
+}
+
+.notification_section .media-item[data-alert-type="game"] {
+    --alert-color: lime;
+}
+
+.notification_section .media-item[data-alert-type="mastered"] {
+    --alert-color: violet;
+}
+
+.notification_section .media-item[data-alert-type="completed"] {
+    --alert-color: #facc15;
+}
+
+.notification_section .media-item[data-alert-type="beaten"] {
+    --alert-color: orange;
+}
+
+.notification_section .media-item[data-alert-type="beaten-softcore"] {
+    --alert-color: darkorange;
+}
+
+.notification_section[data-style="banner"] .media-item[data-alert-type="mastered"] .media-item__award,
+.notification_section[data-style="glow"] .media-item[data-alert-type="mastered"] .media-item__preview {
+    border-color: color-mix(in srgb, violet 85%, white 15%);
+}
+
+.notification_section[data-style="compact"] .media-item[data-alert-type="mastered"],
+.notification_section[data-style="compact"] .media-item[data-alert-type="completed"] {
+    border-left-width: 1px;
 }

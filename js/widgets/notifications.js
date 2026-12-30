@@ -7,6 +7,7 @@ import { alertHtml } from "../components/notifications/alertElement.js";
 import { buttonsHtml } from "../components/htmlElements.js";
 import { fromHtml } from "../functions/html.js";
 
+const ACTIVITY_STYLES = ["default", "compact", "banner", "glow"];
 
 export class Activity extends Widget {
     widgetTitle = lang.activitySectionName;
@@ -43,6 +44,16 @@ export class Activity extends Widget {
                 ]
             },
             {
+                label: lang.style,
+                elements: ACTIVITY_STYLES.map(style => ({
+                    type: inputTypes.RADIO,
+                    name: "activity-style",
+                    label: lang[`activityStyle_${style}`] ?? style,
+                    checked: this.uiProps.style === style,
+                    onChange: () => this.uiProps.style = style,
+                })),
+            },
+            {
                 label: lang.showHeader,
                 type: inputTypes.CHECKBOX,
                 id: "hide-notification-header",
@@ -74,6 +85,7 @@ export class Activity extends Widget {
     }
 
     uiDefaultValues = {
+        style: "default",
         showTimestamp: true,
         showHeader: false,
         hideBg: false,
@@ -88,6 +100,7 @@ export class Activity extends Widget {
         showGameAlerts: () => this.showSavedAlert(),
     };
     uiValuePreprocessors = {
+        style: (value) => ACTIVITY_STYLES.includes(value) ? value : "default",
     };
     alertsCacheName = "raApiAlertsCache";
 
@@ -130,6 +143,7 @@ export class Activity extends Widget {
         super.addEvents();
     }
     setElementsValues() {
+        this.section.dataset.style = this.uiProps.style;
         this.section.classList.toggle("compact-timestamp", !this.uiProps.showTimestamp);
         this.section.classList.toggle("compact-header", !this.uiProps.showHeader);
         this.section.classList.toggle("hide-bg", this.uiProps.hideBg);
@@ -292,7 +306,7 @@ export class Activity extends Widget {
 
 
     gameAlertElement(game) {
-        const gameMessage = fromHtml(`<li.notification-game.new-game/>`);
+        const gameMessage = fromHtml(`<li.notification-game.notification-award.new-game/>`);
         const html = alertHtml({
             alertType: ALERT_TYPES.GAME,
             imageUrl: gameImageUrl(game.ImageIcon),
@@ -364,7 +378,7 @@ export class Activity extends Widget {
         // award: "beaten-softcore",
         // value: this.GAME_DATA
         // }
-        const gameMessage = fromHtml(`<li.notification-game.new-game/>`);
+        const gameMessage = fromHtml(`<li.notification-game.notification-award.new-game/>`);
         const html = alertHtml({
             alertType: award,
             imageUrl: gameImageUrl(game.ImageIcon),
