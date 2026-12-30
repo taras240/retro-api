@@ -179,12 +179,13 @@ export function smb3UnlockAnimation() {
 
 
     }
-    const jumpToPos = async ({ character, targetPos, onCollision }) => {
+    const jumpToPos = async ({ character, targetPos, onCollision, triggerOnLand = false }) => {
         const startPos = character.offsetTop;
         const { collisionOffset, spriteHeight } = characterPreset;
         const offset = character.offsetHeight * collisionOffset / spriteHeight;
-        targetPos -= offset;
+        targetPos -= triggerOnLand ? 0 : offset;
         const jumpAnim = jumpAnimation(character);
+        let collisionTriggered = false;
         jumpAnim.start();
 
         do {
@@ -194,9 +195,18 @@ export function smb3UnlockAnimation() {
             let newY = curY - delta;
             if (newY <= targetPos) {
                 newY = targetPos;
-                onCollision?.();
+                if (!triggerOnLand && !collisionTriggered) {
+                    collisionTriggered = true;
+                    onCollision?.();
+                }
             }
-            else if (newY > startPos) newY = startPos;
+            else if (newY >= startPos) {
+                newY = startPos;
+                if (triggerOnLand && speedY < 0 && !collisionTriggered) {
+                    collisionTriggered = true;
+                    onCollision?.();
+                }
+            }
             character.style.top = `${newY}px`;
 
             if (newY === targetPos && speedY > 0) speedY = 0;
@@ -232,8 +242,12 @@ export function smb3UnlockAnimation() {
         document.body.append(character);
         calcMoveProperties({ character, cheevoBox })
 
+        const isNearBottom = window.innerHeight - boxSizes.bottom < character.offsetHeight * 1.5;
+
         const startPos = {
-            top: boxSizes.top + boxSizes.height + maxJumpHeight,
+            top: isNearBottom
+                ? Math.round(boxSizes.top - character.offsetHeight)
+                : boxSizes.top + boxSizes.height + maxJumpHeight,
             left: boxSizes.left < pageWidth - boxSizes.right ? -character.offsetWidth : pageWidth,
         }
 
@@ -260,15 +274,18 @@ export function smb3UnlockAnimation() {
 
             }
             cheevoBox.classList.add("mario-dumb");
+            if (isNearBottom) cheevoBox.classList.add("down");
             unlockCallback?.();
             await showCoin(cheevoBox);
-            cheevoBox.classList.remove("mario-dumb")
+            cheevoBox.classList.remove("mario-dumb", "down");
 
         }
 
         const targetPos = {
             X: Math.round((boxSizes.left) + cheevoBox.offsetWidth / 2 - character.offsetWidth / 2) + 1,
-            Y: Math.round(boxSizes.top + cheevoBox.offsetHeight),
+            Y: isNearBottom
+                ? Math.round(startPos.top - maxJumpHeight)
+                : Math.round(boxSizes.top + cheevoBox.offsetHeight),
         }
 
         setStartPosition();
@@ -277,7 +294,8 @@ export function smb3UnlockAnimation() {
         await jumpToPos({
             character,
             targetPos: targetPos.Y,
-            onCollision: () => onCollision(cheevoBox)
+            onCollision: () => onCollision(cheevoBox),
+            triggerOnLand: isNearBottom,
         });
         await stand(character, 250);
         await walkToPos({ character, targetPos: startPos.left });

@@ -91,6 +91,10 @@
   animation: mario-dumb 0.25s forwards cubic-bezier(0, .52, .96, 1.7);
 }
 
+.cheevo-block.mario-dumb.down {
+  animation: mario-dumb-down 0.25s forwards cubic-bezier(0, .52, .96, 1.7);
+}
+
 @keyframes mario-dumb {
   0% {
     top: 0;
@@ -98,6 +102,20 @@
 
   50% {
     top: -20px;
+  }
+
+  100% {
+    top: 0;
+  }
+}
+
+@keyframes mario-dumb-down {
+  0% {
+    top: 0;
+  }
+
+  50% {
+    top: 20px;
   }
 
   100% {
